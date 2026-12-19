@@ -37,7 +37,7 @@ Deploy both apps independently from this single GitHub repository by creating **
 | Project | Root Directory | Build Command | Build Output Directory | Notes / Live URL |
 |---|---|---|---|---|
 | **Project 1: BrightPath PWA** | `brightpath` | *(empty)* | `/` *(or `.`)* | Respects `brightpath/_headers` (`/sw.js` `no-cache`, `/manifest.json` MIME) |
-| **Project 2: Content Server** | `brightpath-content-server` | *(empty)* | `/` *(or `.`)* | Project name `brightpath-content-server` (`https://brightpath-content-server.pages.dev`), applies `_headers` CORS (`Access-Control-Allow-Origin: *`) |
+| **Project 2: Content Server** | `brightpath-content-server` | *(empty)* | `/` *(or `.`)* | Project name `brightpath-content-server` (`https://brightpath-content-server-63e.pages.dev`), applies `_headers` CORS (`Access-Control-Allow-Origin: *`) |
 
 ### Local Development
 - **Run BrightPath PWA (`:8080`):**

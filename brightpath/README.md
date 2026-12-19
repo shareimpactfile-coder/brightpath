@@ -8,9 +8,9 @@
 ## Judge Quick-Test Guide (2-Minute Evaluation)
 
 ### Live Endpoints & Local Run
-- **BrightPath Content Server (Live CORS Pack Host):** `https://brightpath-content-server.pages.dev`
+- **BrightPath Content Server (Live CORS Pack Host):** `https://brightpath-content-server-63e.pages.dev`
 - **BrightPath PWA:** Deploy root folder to Cloudflare Pages (or run locally with `python -m http.server 8080` and open `http://localhost:8080`).
-  - *Tip:* In **Get New Packs (`📚`)**, `https://brightpath-content-server.pages.dev` is pre-configured by default (switchable to `./catalog` for local-only testing).
+  - *Tip:* In **Get New Packs (`📚`)**, `https://brightpath-content-server-63e.pages.dev` is pre-configured by default (switchable to `./catalog` for local-only testing).
 
 ### 1. Verify 100% Airplane Mode (Offline-First)
 1. Open the BrightPath PWA once while online and wait ~1 second for the top bar badge to turn green: **`Offline Ready ✓`** (`အော့ဖ်လိုင်း အသင့်ဖြစ်ပြီ ✓`).

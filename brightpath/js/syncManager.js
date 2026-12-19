@@ -7,7 +7,7 @@ const DB_VERSION = 1;
 const STORE_NAME = 'packs';
 const CONTENT_CACHE = 'brightpath-content-v1';
 const SERVER_URL_STORAGE_KEY = 'brightpath_server_base_url';
-export const DEFAULT_SERVER_BASE = 'https://brightpath-content-server.pages.dev';
+export const DEFAULT_SERVER_BASE = 'https://brightpath-content-server-63e.pages.dev';
 export const LOCAL_CATALOG_BASE = './catalog';
 
 export function getServerBaseUrl() {
