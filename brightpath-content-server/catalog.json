@@ -1,6 +1,6 @@
 {
   "serverVersion": "2.0.0",
-  "updatedAt": "2026-12-19T13:48:02.000Z",
+  "updatedAt": "2026-12-19T14:40:30.000Z",
   "items": [
     {
       "id": "earthquake_architect",
@@ -210,6 +210,27 @@
       "files": [
         "./missions/firefly_solar_story/meta.json",
         "./missions/firefly_solar_story/mission.js"
+      ]
+    },
+    {
+      "id": "monsoon_bridge_rescue",
+      "type": "custom_mission",
+      "version": "1.0.0",
+      "icon": "🌉",
+      "sizeKB": 67.0,
+      "title": {
+        "my": "မုန်သုန်တံတား ကယ်ဆယ်ရေး",
+        "en": "Monsoon Bridge Rescue"
+      },
+      "description": {
+        "my": "ဝါး၊ သစ်သားနှင့် သံမဏိတန်းများကို အသုံးပြု၍ တြိဂံပုံစံ 2D Truss တံတားတည်ဆောက်ပြီး ရေကြီးနေသော တောင်ကြားချောက်ကို ဖြတ်ကျော်ကာ ဆေးဝါးနှင့် ကျောင်းသုံးပစ္စည်းများ ပို့ဆောင်ပါ။",
+        "en": "Engineer 2D truss bridges using Bamboo, Timber, and Steel to carry emergency medical and school supplies across a flooded mountain gorge with live stress heatmaps and fracture physics."
+      },
+      "metaUrl": "./missions/monsoon_bridge_rescue/meta.json",
+      "entryUrl": "./missions/monsoon_bridge_rescue/mission.js",
+      "files": [
+        "./missions/monsoon_bridge_rescue/meta.json",
+        "./missions/monsoon_bridge_rescue/mission.js"
       ]
     }
   ]

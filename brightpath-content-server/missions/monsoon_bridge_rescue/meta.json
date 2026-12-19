@@ -1,0 +1,29 @@
+{
+  "id": "monsoon_bridge_rescue",
+  "type": "custom_mission",
+  "version": "1.0.0",
+  "icon": "🌉",
+  "title": {
+    "my": "မုန်သုန်တံတား ကယ်ဆယ်ရေး",
+    "en": "Monsoon Bridge Rescue"
+  },
+  "description": {
+    "my": "ဝါး၊ သစ်သားနှင့် သံမဏိတန်းများကို အသုံးပြု၍ တြိဂံပုံစံ 2D Truss တံတားတည်ဆောက်ပြီး ရေကြီးနေသော တောင်ကြားချောက်ကို ဖြတ်ကျော်ကာ ဆေးဝါးနှင့် ကျောင်းသုံးပစ္စည်းများ ပို့ဆောင်ပါ။",
+    "en": "Engineer 2D truss bridges using Bamboo, Timber, and Steel to carry emergency medical and school supplies across a flooded mountain gorge with live stress heatmaps and fracture physics."
+  },
+  "stages": 3,
+  "estimatedMinutes": 10,
+  "rewards": {
+    "stars": 45,
+    "stemBadge": "Structural Bridge Engineer",
+    "heartBadge": "Lifeline Builder"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "assets": [],
+  "author": "BrightPath Engineering Team",
+  "minAppVersion": "2.0.0"
+}

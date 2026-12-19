@@ -82,7 +82,7 @@ brightpath_hackthon/
 │
 └── brightpath-content-server/                   # Remote static content & custom mission repository
     ├── _headers                                 # Global CORS (`Access-Control-Allow-Origin: *`) & uncached `/catalog.json`
-    ├── catalog.json                             # Remote registry (`serverVersion: "2.0.0"`, `items[]`: 10 hosted packs)
+    ├── catalog.json                             # Remote registry (`serverVersion: "2.0.0"`, `items[]`: 11 hosted packs)
     ├── index.html                               # Live health/CORS dashboard, copy URL button, and mock-SDK pack previewer
     ├── styles.css                               # Dark-mode styling for `index.html` and preview modal
     ├── SPEC.md                                  # Compatibility rules & original server specification
@@ -93,7 +93,7 @@ brightpath_hackthon/
     │   └── stars_of_hope.json                   # 5-page bilingual storybook with inline SVG per page
     ├── cartoons/
     │   └── solar_village_cartoon.json           # 5-panel bilingual cartoon with `bg`, `accent`, `bubble`, and inline SVG
-    └── missions/                                # 8 standalone ES-module `custom_mission` packs (`meta.json` + `mission.js`)
+    └── missions/                                # 9 standalone ES-module `custom_mission` packs (`meta.json` + `mission.js`)
         ├── earthquake_architect/                # 3-stage seismic foundation, Canvas shake-table, shelter ethics (25⭐)
         ├── clean_water_lab/                     # 3-stage water diagnosis, bio-sand/UV lab, rationing ethics (25⭐)
         ├── solar_tug_duo/                       # 1-stage 2-player shared-screen solar microgrid game (25⭐)
@@ -101,7 +101,8 @@ brightpath_hackthon/
         ├── valley_ranger_world/                 # 1-stage open-world river valley exploration & 4 repairs (35⭐)
         ├── clinic_grid_sim/                     # 10-day blueprint solar/battery/bio-sand clinic microgrid sim (30⭐)
         ├── robo_rescue_lab/                     # 2-stage 5-module robot assembly + coding rescue missions (40⭐)
-        └── firefly_solar_story/                 # 6-page animated parallax storybook mission with procedural chimes (25⭐)
+        ├── firefly_solar_story/                 # 6-page animated parallax storybook mission with procedural chimes (25⭐)
+        └── monsoon_bridge_rescue/               # 3-stage 2D Verlet truss physics builder with stress heatmap (45⭐)
 ```
 
 ---
@@ -279,11 +280,11 @@ Because `import('https://...')` across origins can fail or bypass SW caching cle
 
 - **Default Remote Server URL:** `brightpath/js/syncManager.js` sets `DEFAULT_SERVER_BASE = 'https://brightpath-content-server-63e.pages.dev'` (`localStorage` key `brightpath_server_base_url`), with `LOCAL_CATALOG_BASE = './catalog'` as fallback.
 - **Schema Alignment Between Repos:**
-  - `brightpath-content-server/catalog.json` hosts **10 packs** (`8` `custom_mission`, `1` `storybook`, `1` `cartoon`) using root key `items[]` and `metaUrl`/`entryUrl` with disk-verified `sizeKB`.
+  - `brightpath-content-server/catalog.json` hosts **11 packs** (`9` `custom_mission`, `1` `storybook`, `1` `cartoon`) using root key `items[]` and `metaUrl`/`entryUrl` with disk-verified `sizeKB`.
   - `brightpath/catalog/catalog.json` hosts **5 sample packs** (`hydro_engineer`, `book_lantern`, `book_water`, `cartoon_solar`, `cartoon_seeds`) using root key `packs[]` and `meta`/`entry`. `syncManager.js` normalizes both transparently.
 - **Unrecorded Voice Assets:** `brightpath/assets/audio/manifest.json` is currently `{"my":[],"en":[]}`. Until MP3 clips matching the 61 keys in `AUDIO_RECORDING_LIST.md` are recorded and listed in `manifest.json`, voice playback uses `speechSynthesis` (and Web Audio chimes on devices without a `my` voice).
-- **Unused `sdk.playAudio` Hook in Remote Missions:** `brightpath/js/app.js` implements `sdk.playAudio(relativeUrl, fallbackText)` (reading cached MP3s from `brightpath-content-v1`), and `brightpath-content-server/index.html` mocks it, but none of the 8 `mission.js` files in `brightpath-content-server/missions/` currently call `sdk.playAudio` (all use `sdk.playSound` + `sdk.speakText`).
-- **AI Mentor Integration (`window.BrightPathAI`):** Wired into all **30 built-in missions** (`solarEngineer.js`, `villageDoctor.js`, `spaceExplorer.js`, and all 27 missions via `engines.js` + `app.js`) with live telemetry `diagnose(metrics, lang)`, plus all **9 custom missions** (all 8 in `brightpath-content-server/missions/` and `brightpath/catalog/missions/hydro_engineer/`).
+- **Unused `sdk.playAudio` Hook in Remote Missions:** `brightpath/js/app.js` implements `sdk.playAudio(relativeUrl, fallbackText)` (reading cached MP3s from `brightpath-content-v1`), and `brightpath-content-server/index.html` mocks it, but none of the 9 `mission.js` files in `brightpath-content-server/missions/` currently call `sdk.playAudio` (all use `sdk.playSound` + `sdk.speakText`).
+- **AI Mentor Integration (`window.BrightPathAI`):** Wired into all **30 built-in missions** (`solarEngineer.js`, `villageDoctor.js`, `spaceExplorer.js`, and all 27 missions via `engines.js` + `app.js`) with live telemetry `diagnose(metrics, lang)`, plus all **10 custom missions** (all 9 in `brightpath-content-server/missions/` and `brightpath/catalog/missions/hydro_engineer/`).
 - **Minor Notes:**
   - `brightpath/js/app.js` sibling snack gifting defaults to `otherSiblings[0]` if the user doesn't pick a sibling pill (when 2+ other profiles exist, a sibling selector is rendered in the Snack Shop modal).
   - `brightpath-content-server/catalog.json` `sizeKB` and `updatedAt` are maintained manually (no build script).

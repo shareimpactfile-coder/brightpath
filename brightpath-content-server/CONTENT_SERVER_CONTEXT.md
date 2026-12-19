@@ -20,7 +20,7 @@
 brightpath-content-server/
 ├── _headers                              # Cloudflare Pages CORS & Cache-Control rules
 ├── .gitignore                            # Ignores .playwright-mcp/, .wrangler/, .env*, logs
-├── catalog.json                          # Root pack registry fetched by BrightPath PWA (10 hosted packs)
+├── catalog.json                          # Root pack registry fetched by BrightPath PWA (11 hosted packs)
 ├── index.html                            # Status dashboard, CORS check, pack list & preview modal
 ├── styles.css                            # Dark-mode styling for index.html
 ├── SPEC.md                               # Compatibility & content specification for BrightPath PWA
@@ -30,7 +30,7 @@ brightpath-content-server/
 │   └── stars_of_hope.json                # 5-page bilingual storybook with inline SVG per page
 ├── cartoons/
 │   └── solar_village_cartoon.json        # 5-panel bilingual cartoon with bg/accent, dialogue bubbles & SVG
-└── missions/                             # 8 standalone ES-module custom_mission packs
+└── missions/                             # 9 standalone ES-module custom_mission packs
     ├── earthquake_architect/             # meta.json + mission.js (3-stage seismic school lab)
     ├── clean_water_lab/                  # meta.json + mission.js (3-stage bio-sand & solar UV lab)
     ├── solar_tug_duo/                    # meta.json + mission.js (2-player shared-screen solar game)
@@ -38,7 +38,8 @@ brightpath-content-server/
     ├── valley_ranger_world/              # meta.json + mission.js (open-world river valley repairs)
     ├── clinic_grid_sim/                  # meta.json + mission.js (10-day blueprint clinic microgrid)
     ├── robo_rescue_lab/                  # meta.json + mission.js (robot assembly + coding missions)
-    └── firefly_solar_story/              # meta.json + mission.js (6-chapter animated parallax storybook)
+    ├── firefly_solar_story/              # meta.json + mission.js (6-chapter animated parallax storybook)
+    └── monsoon_bridge_rescue/            # meta.json + mission.js (3-stage 2D Verlet truss physics builder)
 ```
 
 ---
@@ -62,7 +63,7 @@ Applied by Cloudflare Pages to every route:
 | `GET`, `HEAD`, `OPTIONS` | `/` or `/index.html` | `text/html; charset=utf-8` | `200` | Server Status & Pack Directory UI; loads `./catalog.json` via `fetch('./catalog.json', { cache: 'no-store' })` |
 | `GET`, `HEAD` | `/styles.css` | `text/css; charset=utf-8` | `200`, `304` | Stylesheet for `index.html` |
 | `GET`, `HEAD`, `OPTIONS` | `/catalog.json` | `application/json` | `200` | Root catalog JSON (`serverVersion`, `updatedAt`, `items[]`); uncached |
-| `GET`, `HEAD`, `OPTIONS` | `/missions/<id>/meta.json` | `application/json` | `200`, `404` | Mission metadata JSON for each of the 8 `custom_mission` packs |
+| `GET`, `HEAD`, `OPTIONS` | `/missions/<id>/meta.json` | `application/json` | `200`, `404` | Mission metadata JSON for each of the 9 `custom_mission` packs |
 | `GET`, `HEAD`, `OPTIONS` | `/missions/<id>/mission.js` | `application/javascript` | `200`, `404` | Dynamic-importable ES module exporting `mountMission(container, sdk)` |
 | `GET`, `HEAD`, `OPTIONS` | `/books/<id>.json` | `application/json` | `200`, `404` | Storybook JSON (`stars_of_hope.json`) |
 | `GET`, `HEAD`, `OPTIONS` | `/cartoons/<id>.json` | `application/json` | `200`, `404` | Cartoon JSON (`solar_village_cartoon.json`) |
@@ -76,7 +77,7 @@ Imported dynamically by the `brightpath` host (via Cache API → `Blob` URL `imp
   - `unmount()`: sets `unmounted = true`, cancels `requestAnimationFrame` / timers, calls `sdk.ai?.clearContext()`, removes injected `<style data-mission-style="...">` from `document.head`, clears `container.innerHTML`.
 - **Host `sdk` interface consumed:**
   - `sdk.lang`: `'my' | 'en'`
-  - `sdk.ai`: optional offline FSM AI Mentor (`registerContext()`, `reportState({ stage, lastError, mistakeCount })`, `clearContext()`) — wired into all 8 `custom_mission` modules.
+  - `sdk.ai`: optional offline FSM AI Mentor (`registerContext()`, `reportState({ stage, lastError, mistakeCount })`, `clearContext()`) — wired into all 9 `custom_mission` modules.
   - `sdk.playSound(type)`: `'tap' | 'success' | 'warning' | 'celebrate'`
   - `sdk.playAudio(relativeUrl, fallbackText)`: documented in `SPEC.md` & mocked in `index.html`
   - `sdk.speakText(text, btnEl)`: triggered by `🔊` buttons on prompts/options
@@ -90,7 +91,7 @@ Imported dynamically by the `brightpath` host (via Cache API → `Blob` URL `imp
 All content is static UTF-8 JSON/JS stored in git. Bilingual strings use `{ "my": string, "en": string }`.
 
 ### 5.1 Root Catalog (`./catalog.json`)
-`serverVersion: "2.0.0"`, `items[]` (10 hosted packs: `8` `custom_mission`, `1` `storybook`, `1` `cartoon`):
+`serverVersion: "2.0.0"`, `items[]` (11 hosted packs: `9` `custom_mission`, `1` `storybook`, `1` `cartoon`):
 
 1. `earthquake_architect` (`custom_mission`, `v1.1.0`, `55.2 KB`, 2 files) — `25 ⭐`, `Seismic Engineer` / `Safe Haven Builder`
 2. `clean_water_lab` (`custom_mission`, `v1.1.0`, `55.3 KB`, 2 files) — `25 ⭐`, `Water Scientist` / `Life Spring Guardian`
@@ -102,6 +103,7 @@ All content is static UTF-8 JSON/JS stored in git. Bilingual strings use `{ "my"
 8. `clinic_grid_sim` (`custom_mission`, `v2.1.0`, `59.6 KB`, 2 files) — `30 ⭐`, `Systems Simulation Engineer` / `Resilient Care Planner`
 9. `robo_rescue_lab` (`custom_mission`, `v1.1.0`, `65.7 KB`, 2 files) — `40 ⭐`, `Robotics Systems Engineer` / `Rescue Automation Builder`
 10. `firefly_solar_story` (`custom_mission`, `v1.1.0`, `41.1 KB`, 2 files) — `25 ⭐`, `Light & Energy Dreamer` / `Storybook Explorer`
+11. `monsoon_bridge_rescue` (`custom_mission`, `v1.0.0`, `67.0 KB`, 2 files) — `45 ⭐`, `Structural Bridge Engineer` / `Lifeline Builder`
 
 ### 5.2 Mission Metadata (`./missions/<id>/meta.json`)
 Fields: `id`, `type` (`"custom_mission"`), `version`, `icon` (optional), `title` (`{my, en}`), `description` (`{my, en}`), `stages`, `estimatedMinutes`, `rewards` (`{ stars: number, stemBadge: string, heartBadge: string }`), `entry` (`"./mission.js"`), `files` (`["./meta.json", "./mission.js"]`), `author`, `minAppVersion` (`"2.0.0"`).
@@ -131,6 +133,6 @@ Fields: `id`, `type` (`"custom_mission"`), `version`, `icon` (optional), `title`
 
 ## 7. Current State & Notes
 - **No `package.json` or `wrangler.toml`:** `wrangler` commands in `HOW_TO_ADD_MISSIONS.md` rely on `npx wrangler`. Plain `python -m http.server` does **not** read `_headers` and will show `CORS Header Missing (_headers)` in `index.html`.
-- **Unused `sdk.playAudio` Hook:** `SPEC.md` specifies `sdk.playAudio(relativeUrl, fallbackText)` and `index.html` mocks it, while the 8 `mission.js` modules currently use `sdk.playSound` + `sdk.speakText`.
+- **Unused `sdk.playAudio` Hook:** `SPEC.md` specifies `sdk.playAudio(relativeUrl, fallbackText)` and `index.html` mocks it, while the 9 `mission.js` modules currently use `sdk.playSound` + `sdk.speakText`.
 - **Manual `sizeKB` & `updatedAt` Maintenance:** `catalog.json` `sizeKB` and `updatedAt` are static values updated manually per `HOW_TO_ADD_MISSIONS.md` (no automated build/CI script).
 - **Ignored Test Artifacts:** `.playwright-mcp/` is listed in `.gitignore` so browser verification outputs remain untracked.
