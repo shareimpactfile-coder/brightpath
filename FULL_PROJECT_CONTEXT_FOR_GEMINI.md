@@ -9,17 +9,17 @@ The workspace contains two decoupled static repositories that work together over
 1. **`brightpath/` (PWA Frontend & Offline Runtime):**
    - Pure Vanilla HTML5, CSS3, and ES6+ modules (`<script type="module" src="./js/app.js">`), zero npm/bundler/CDN dependencies.
    - Manages local sibling profiles (`localStorage` key `brightpath_state_v1`), 30 built-in STEM + Humanity missions (10 personal Pack A + up to 20 friend-imported Packs B & C via `.brightpath.json`), Dream Stars (`10` per built-in mission, custom per external mission), Camp Canteen snacks, sibling gifting (`+1` Heart Point), and offline checksum teacher/NGO snack vouchers (`SNACK-XXXC`).
-   - Includes a game-aware offline FSM AI Mentor (`js/aiMentor.js` / `window.BrightPathAI`), dual-layer audio (`assets/audio/{lang}/{key}.mp3` → `speechSynthesis` → Web Audio API SFX), a bilingual storybook/cartoon reader (`js/reader.js`), and an offline pack downloader/P2P bundle relayer (`js/syncManager.js`).
+   - Includes a telemetry-aware offline FSM AI Mentor (`js/aiMentor.js` / `window.BrightPathAI` with live `diagnose(metrics, lang)`, 3-tier per-stage hints, 36-term bilingual `STEM_GLOSSARY`, and `brightpath_ai_memory_v1` cross-mission concept memory), dual-layer audio (`assets/audio/{lang}/{key}.mp3` → `speechSynthesis` → Web Audio API SFX), a bilingual storybook/cartoon reader (`js/reader.js`), and an offline pack downloader/P2P bundle relayer (`js/syncManager.js`).
 
 2. **`brightpath-content-server/` (Static Remote Content & Catalog Repository):**
-   - Zero-build static repository deployed to Cloudflare Pages (`https://brightpath-content-server.pages.dev`) with permissive CORS (`_headers`).
+   - Zero-build static repository deployed to Cloudflare Pages (`https://brightpath-content-server-63e.pages.dev`) with permissive CORS (`_headers`).
    - Exposes `catalog.json` plus downloadable packs: standalone ES-module `custom_mission` games (`missions/<slug>/meta.json` + `mission.js`), illustrated JSON `storybook` packs (`books/*.json`), and interactive `cartoon` packs (`cartoons/*.json`).
    - Includes a self-contained dark-mode status & preview dashboard (`index.html` + `styles.css`) that checks live `Access-Control-Allow-Origin` headers, copies the server URL for BrightPath, and previews any hosted pack using a mock `sdk`.
 
 ### End-to-End Runtime Flow
 ```text
 [brightpath PWA (Pages / Localhost)]
-  ├─ App Shell cached in SW Cache `brightpath-v6` (`sw.js`)
+  ├─ App Shell cached in SW Cache `brightpath-v8` (`sw.js`)
   ├─ User taps "Get New Packs" -> `syncManager.fetchCatalog(baseUrl)`
   │     └─ GET <baseUrl>/catalog.json (`cache: 'no-cache'`, saved to `brightpath-content-v1`)
   ├─ User taps "Download" -> `syncManager.downloadPack(packMeta, baseUrl)`
@@ -40,7 +40,7 @@ brightpath_hackthon/
 ├── brightpath/                                  # Offline-first STEM + Humanity PWA frontend
 │   ├── index.html                               # Entry shell: sticky top bar, #app-main, #modal-root, module ./js/app.js
 │   ├── manifest.json                            # PWA manifest (start_url: ./index.html, standalone, #0F172A, icons)
-│   ├── sw.js                                    # Service Worker (brightpath-v6 shell + brightpath-content-v1 content)
+│   ├── sw.js                                    # Service Worker (brightpath-v8 shell + brightpath-content-v1 content)
 │   ├── _headers                                 # Cloudflare Pages headers (/sw.js no-cache, /manifest.json MIME)
 │   ├── AGENTS.md                                # Non-negotiable engineering constraints & offline/i18n/audio rules
 │   ├── SPEC.md                                  # Core product & technical spec (profiles, 3 core missions, UI theme)
@@ -56,7 +56,7 @@ brightpath_hackthon/
 │   │   ├── storage.js                           # localStorage (brightpath_state_v1), 10+20 limits, Stars, Snacks, Vouchers
 │   │   ├── i18n.js                              # Complete my/en dictionary (`DICTIONARY`, `t(key, lang)`)
 │   │   ├── audio.js                             # Dual-layer audio: MP3 manifest -> Web Speech API -> Web Audio SFX
-│   │   ├── aiMentor.js                          # Offline FSM AI Mentor (`BrightPathAIMentor`, `window.BrightPathAI`)
+│   │   ├── aiMentor.js                          # Telemetry-aware offline FSM AI Mentor, 3-tier hints, 36-term STEM_GLOSSARY & memory
 │   │   ├── syncManager.js                       # Server config, `fetchCatalog`, `downloadPack`, IDB + Cache API, `.bpack.json` P2P
 │   │   ├── reader.js                            # Multi-page bilingual storybook & tap-bubble cartoon reader
 │   │   └── missions/
@@ -172,9 +172,10 @@ Each `mission.js` must export `mountMission(container, sdk)` and return `{ onLan
   - `sdk.lang`: `'my' | 'en'`
   - `sdk.pack`: IndexedDB pack record
   - `sdk.ai`: `window.BrightPathAI` (`BrightPathAIMentor` instance) with:
-    - `registerContext({ missionId, title, goal, scienceConcept, hintTier1, hintTier2, realWorld, mistakes, customIntents })`
-    - `reportState({ stage, lastError, mistakeCount })` (triggers alert dot & auto-diagnoses when `mistakeCount >= 2` or `lastError` is set)
+    - `registerContext({ missionId, title, goal, scienceConcept, hintTier1, hintTier2, hintTier3, realWorld, mistakes, customIntents, conceptTag, relatedConcepts, diagnose })`
+    - `reportState({ stage, metrics, lastError, mistakeCount })` (runs `diagnose(metrics, lang)` if provided, triggers alert dot & auto-diagnoses when `mistakeCount >= 2` or `lastError` is set)
     - `clearContext()`
+    - Plus 3-tier per-`(missionId, stage)` hint escalation (`1 -> 2 -> 3`), 36-term bilingual `STEM_GLOSSARY` lookup (`what is <term>` / `<term> ဆိုတာဘာလဲ`), and `localStorage` cross-mission concept memory (`brightpath_ai_memory_v1`).
   - `sdk.playSound(type)`: `'tap' | 'step' | 'circuit' | 'success' | 'water' | 'launch' | 'warning' | 'alert' | 'celebrate'`
   - `sdk.playAudio(relativeUrl, fallbackText)`: checks Cache `brightpath-content-v1` for `relativeUrl` resolved against `pack.baseUrl`; plays cached Blob audio or falls back to `speak()` / `playSfx('step')`
   - `sdk.speakText(text, btnEl)`: calls `speak(null, text, sdk.lang, btnEl)`
@@ -230,13 +231,13 @@ Consumed by `brightpath/js/reader.js` (`renderReaderView`) and `brightpath-conte
 ### 4.1 App Shell (`brightpath/manifest.json` & `brightpath/sw.js`)
 - **`manifest.json`:** `start_url: "./index.html"`, `scope: "./"`, `display: "standalone"`, `orientation: "portrait-primary"`, `background_color: "#0F172A"`, `theme_color: "#0F172A"`, `lang: "my"`, icons `192x192`, `512x512`, and `icon.svg`.
 - **Service Worker (`sw.js`) — Two Caches:**
-  1. `CACHE_VERSION = 'brightpath-v6'`: Pre-caches 23 core app-shell files on `install` (`index.html`, `manifest.json`, `css/styles.css`, all `js/*.js`, `js/missions/*.js`, `./catalog/catalog.json`, `assets/audio/manifest.json`, icons) and calls `self.skipWaiting()`.
+  1. `CACHE_VERSION = 'brightpath-v8'`: Pre-caches 23 core app-shell files on `install` (`index.html`, `manifest.json`, `css/styles.css`, all `js/*.js`, `js/missions/*.js`, `./catalog/catalog.json`, `assets/audio/manifest.json`, icons) and calls `self.skipWaiting()`.
   2. `brightpath-content-v1`: Preserved across SW upgrades (`activate` deletes old caches except `CACHE_VERSION` and `'brightpath-content-v1'`, then broadcasts `{ type: 'OFFLINE_READY', cache: CACHE_VERSION }`).
 - **Fetch Routing in `sw.js`:**
   - **Network-First (`catalog.json` or `request.cache === 'no-cache'`):** Fetches network; on `200`, updates `brightpath-content-v1`; on failure, falls back to `caches.match(request)`.
   - **Cross-Origin `GET` (`url.origin !== self.location.origin`):** Checks `brightpath-content-v1` first; falls back to network `fetch(request)`.
   - **Navigation (`request.mode === 'navigate'`):** Serves cached `./index.html`, falling back to network.
-  - **Same-Origin Assets:** Cache-First across caches (`caches.match(request)`), caching `200` network responses into `brightpath-v6`.
+  - **Same-Origin Assets:** Cache-First across caches (`caches.match(request)`), caching `200` network responses into `brightpath-v8`.
 
 ### 4.2 Cross-Origin Module Execution Offline
 Because `import('https://...')` across origins can fail or bypass SW caching cleanly in some contexts, `loadCustomMissionModule(pack)` reads `pack.entryUrl` text directly from `brightpath-content-v1`, wraps it in `new Blob([jsSource], { type: 'application/javascript' })`, and runs `import(blobUrl)` (revoking the URL after 5s). This requires custom missions to be self-contained single-file modules with zero relative ES imports inside `mission.js`.
@@ -261,7 +262,7 @@ Because `import('https://...')` across origins can fail or bypass SW caching cle
 5. **Deploy:** Push to Cloudflare Pages (`output: .`, no build command) or run `npx wrangler pages deploy . --project-name=brightpath-content-server`.
 
 ### 5.2 Consuming, Updating & Relaying Packs (`brightpath`)
-1. User opens **Get New Packs (`openSyncModal`)**, keeps default `https://brightpath-content-server.pages.dev` or enters custom URL (or `./catalog`), and taps **Connect & Refresh**.
+1. User opens **Get New Packs (`openSyncModal`)**, keeps default `https://brightpath-content-server-63e.pages.dev` or enters custom URL (or `./catalog`), and taps **Connect & Refresh**.
 2. User taps **Download** (`downloadPack()`). If a saved pack's `version` differs from `catalog.json`, the UI shows an **Update (`data-sync-update`)** button to re-download.
 3. Downloaded packs appear in the Home Hub's Saved Offline Library with **Play/Read**, **Share (`.bpack.json`)**, and **Delete (`removeDownloadedPack`)** actions.
 
@@ -276,16 +277,13 @@ Because `import('https://...')` across origins can fail or bypass SW caching cle
 
 ## 6. Current Status & Integration Points
 
-- **Default Remote Server URL:** `brightpath/js/syncManager.js` sets `DEFAULT_SERVER_BASE = 'https://brightpath-content-server.pages.dev'` (`localStorage` key `brightpath_server_base_url`), with `LOCAL_CATALOG_BASE = './catalog'` as fallback.
+- **Default Remote Server URL:** `brightpath/js/syncManager.js` sets `DEFAULT_SERVER_BASE = 'https://brightpath-content-server-63e.pages.dev'` (`localStorage` key `brightpath_server_base_url`), with `LOCAL_CATALOG_BASE = './catalog'` as fallback.
 - **Schema Alignment Between Repos:**
-  - `brightpath-content-server/catalog.json` hosts **10 packs** (`8` `custom_mission`, `1` `storybook`, `1` `cartoon`) using root key `items[]` and `metaUrl`/`entryUrl`.
+  - `brightpath-content-server/catalog.json` hosts **10 packs** (`8` `custom_mission`, `1` `storybook`, `1` `cartoon`) using root key `items[]` and `metaUrl`/`entryUrl` with disk-verified `sizeKB`.
   - `brightpath/catalog/catalog.json` hosts **5 sample packs** (`hydro_engineer`, `book_lantern`, `book_water`, `cartoon_solar`, `cartoon_seeds`) using root key `packs[]` and `meta`/`entry`. `syncManager.js` normalizes both transparently.
-  - Note: `brightpath-content-server/CONTENT_SERVER_CONTEXT.md` is outdated (lists only 3 packs and says `cartoons/` does not exist); `catalog.json` on disk has all 10 packs including `cartoons/solar_village_cartoon.json`.
 - **Unrecorded Voice Assets:** `brightpath/assets/audio/manifest.json` is currently `{"my":[],"en":[]}`. Until MP3 clips matching the 61 keys in `AUDIO_RECORDING_LIST.md` are recorded and listed in `manifest.json`, voice playback uses `speechSynthesis` (and Web Audio chimes on devices without a `my` voice).
 - **Unused `sdk.playAudio` Hook in Remote Missions:** `brightpath/js/app.js` implements `sdk.playAudio(relativeUrl, fallbackText)` (reading cached MP3s from `brightpath-content-v1`), and `brightpath-content-server/index.html` mocks it, but none of the 8 `mission.js` files in `brightpath-content-server/missions/` currently call `sdk.playAudio` (all use `sdk.playSound` + `sdk.speakText`).
-- **AI Mentor Integration (`window.BrightPathAI`):** `brightpath/js/app.js` passes `ai: window.BrightPathAI` in `sdk`. Six of the 8 remote missions (`clean_water_lab`, `clinic_grid_sim`, `earthquake_architect`, `orbital_rescue_3d`, `robo_rescue_lab`, `valley_ranger_world`) call `sdk.ai?.registerContext()` / `reportState()` / `clearContext()`; `solar_tug_duo`, `firefly_solar_story`, and local `hydro_engineer` do not wire `sdk.ai` (they remain compatible).
-- **Minor UI/Integration Notes:**
-  - `brightpath/js/i18n.js` (`hub_missions_title`) still displays `"3"` in one label string even though `missionCatalog.js` contains 30 missions (`10 + 20`).
-  - `brightpath/js/app.js` sibling snack gifting defaults to `otherSiblings[0]` if the user doesn't pick a sibling pill (when 2+ other profiles exist, a sibling selector is rendered in the Snack Shop modal—verified via `selectedGiftSiblingId` in `appState`).
+- **AI Mentor Integration (`window.BrightPathAI`):** Wired into all **30 built-in missions** (`solarEngineer.js`, `villageDoctor.js`, `spaceExplorer.js`, and all 27 missions via `engines.js` + `app.js`) with live telemetry `diagnose(metrics, lang)`, plus all **9 custom missions** (all 8 in `brightpath-content-server/missions/` and `brightpath/catalog/missions/hydro_engineer/`).
+- **Minor Notes:**
+  - `brightpath/js/app.js` sibling snack gifting defaults to `otherSiblings[0]` if the user doesn't pick a sibling pill (when 2+ other profiles exist, a sibling selector is rendered in the Snack Shop modal).
   - `brightpath-content-server/catalog.json` `sizeKB` and `updatedAt` are maintained manually (no build script).
-  - Local `.playwright-mcp/` output directories may exist in `brightpath-content-server/` from browser testing (check `.gitignore` before committing).

@@ -30,10 +30,34 @@ export function createGenericMissionState(mission) {
     // Balancer state
     balValues: sim.defaults ? [...sim.defaults] : [50, 50, 50],
     balSolved: false,
+    mistakeCount: 0,
     // Shared feedback
     feedbackText: null, // { my, en }
     feedbackKind: 'info'
   };
+}
+
+function reportEngineAi(mission, state, lastError = null, incrementMistake = false) {
+  if (incrementMistake) {
+    state.mistakeCount = (state.mistakeCount || 0) + 1;
+  }
+  const stageNum = state.stage === 'story' ? 1 : state.stage === 'stem' ? 2 : state.stage === 'humanity' ? 3 : 4;
+  let metrics = {};
+  if (mission.engine === 'circuit') {
+    metrics = { circuitStep: state.circuitStep, circuitIntensity: state.circuitIntensity };
+  } else if (mission.engine === 'lab') {
+    metrics = { amounts: [...state.labAmounts], solved: state.labSolved };
+  } else if (mission.engine === 'physics') {
+    metrics = { angle: state.physAngle, power: state.physPower, solved: state.physSolved };
+  } else {
+    metrics = { values: [...state.balValues], solved: state.balSolved };
+  }
+  window.BrightPathAI?.reportState({
+    stage: stageNum,
+    metrics,
+    lastError,
+    mistakeCount: state.mistakeCount || 0
+  });
 }
 
 function pick(obj, lang) {
@@ -134,10 +158,12 @@ function renderCircuitEngine(ctx, mission, card) {
         state.feedbackText = sim.stepHints[state.circuitStep];
         state.feedbackKind = 'info';
       }
+      reportEngineAi(mission, state, null, false);
     } else {
       ctx.playSfx('alert');
       state.feedbackText = sim.safetyWarning;
       state.feedbackKind = 'warn';
+      reportEngineAi(mission, state, 'circuit_wrong_order', true);
     }
     ctx.rerender({ allowAutoRead: false });
   };
@@ -227,6 +253,7 @@ function renderCircuitEngine(ctx, mission, card) {
     state.circuitStep = 0;
     state.feedbackText = sim.stepHints[0];
     state.feedbackKind = 'info';
+    reportEngineAi(mission, state, null, false);
     ctx.rerender({ allowAutoRead: false });
   });
 
@@ -239,6 +266,7 @@ function renderCircuitEngine(ctx, mission, card) {
     ctx.playSfx('success');
     ctx.stopSpeaking();
     state.stage = 'humanity';
+    reportEngineAi(mission, state, null, false);
     ctx.rerender({ allowAutoRead: true });
   });
 
@@ -304,10 +332,12 @@ function renderLabEngine(ctx, mission, card) {
         ctx.playSfx('alert');
         state.feedbackText = sim.overWarning;
         state.feedbackKind = 'warn';
+        reportEngineAi(mission, state, 'lab_over_target', true);
       } else {
         ctx.playSfx(i === 0 ? 'water' : 'tap');
         state.feedbackText = sim.recipeGuide;
         state.feedbackKind = 'info';
+        reportEngineAi(mission, state, null, false);
       }
       ctx.rerender({ allowAutoRead: false });
     });
@@ -327,6 +357,7 @@ function renderLabEngine(ctx, mission, card) {
     state.labSolved = false;
     state.feedbackText = sim.recipeGuide;
     state.feedbackKind = 'info';
+    reportEngineAi(mission, state, null, false);
     ctx.rerender({ allowAutoRead: false });
   });
 
@@ -343,14 +374,17 @@ function renderLabEngine(ctx, mission, card) {
       state.labSolved = true;
       state.feedbackText = sim.successMsg;
       state.feedbackKind = 'success';
+      reportEngineAi(mission, state, null, false);
     } else if (over) {
       ctx.playSfx('alert');
       state.feedbackText = sim.overWarning;
       state.feedbackKind = 'warn';
+      reportEngineAi(mission, state, 'lab_over_target', true);
     } else {
       ctx.playSfx('alert');
       state.feedbackText = sim.underWarning;
       state.feedbackKind = 'warn';
+      reportEngineAi(mission, state, 'lab_under_target', true);
     }
     ctx.rerender({ allowAutoRead: true });
   });
@@ -376,6 +410,7 @@ function renderLabEngine(ctx, mission, card) {
     ctx.playSfx('success');
     ctx.stopSpeaking();
     state.stage = 'humanity';
+    reportEngineAi(mission, state, null, false);
     ctx.rerender({ allowAutoRead: true });
   });
 
@@ -455,6 +490,7 @@ function renderPhysicsEngine(ctx, mission, card) {
     ctx.playSfx('success');
     ctx.stopSpeaking();
     state.stage = 'humanity';
+    reportEngineAi(mission, state, null, false);
     ctx.rerender({ allowAutoRead: true });
   });
 
@@ -586,10 +622,12 @@ function renderPhysicsEngine(ctx, mission, card) {
           state.feedbackText = sim.successMsg;
           state.feedbackKind = 'success';
           nextBtn.disabled = false;
+          reportEngineAi(mission, state, null, false);
         } else {
           ctx.playSfx('alert');
           state.feedbackText = tooLow ? sim.lowHint : sim.highHint;
           state.feedbackKind = 'warn';
+          reportEngineAi(mission, state, tooLow ? 'physics_too_low' : 'physics_too_high', true);
         }
         fb.className = `feedback-banner ${state.feedbackKind}`;
         fbSpan.textContent = pick(state.feedbackText, lang);
@@ -603,6 +641,7 @@ function renderPhysicsEngine(ctx, mission, card) {
     state.physAngle = Number(e.target.value);
     const el = document.getElementById('phys-ang-val');
     if (el) el.textContent = `${state.physAngle}°`;
+    reportEngineAi(mission, state, null, false);
     drawScene();
   });
 
@@ -610,6 +649,7 @@ function renderPhysicsEngine(ctx, mission, card) {
     state.physPower = Number(e.target.value);
     const el = document.getElementById('phys-pow-val');
     if (el) el.textContent = `${state.physPower}%`;
+    reportEngineAi(mission, state, null, false);
     drawScene();
   });
 
@@ -699,6 +739,7 @@ function renderBalancerEngine(ctx, mission, card) {
     ctx.playSfx('success');
     ctx.stopSpeaking();
     state.stage = 'humanity';
+    reportEngineAi(mission, state, null, false);
     ctx.rerender({ allowAutoRead: true });
   });
 
@@ -722,6 +763,7 @@ function renderBalancerEngine(ctx, mission, card) {
       if (valEl) valEl.textContent = `${state.balValues[i]}%`;
       renderBalancerSvg();
       updateMeters();
+      reportEngineAi(mission, state, null, false);
     });
     grp.appendChild(sl);
     slidersWrap.appendChild(grp);
@@ -734,10 +776,12 @@ function renderBalancerEngine(ctx, mission, card) {
       state.feedbackText = sim.successMsg;
       state.feedbackKind = 'success';
       nextBtn.disabled = false;
+      reportEngineAi(mission, state, null, false);
     } else {
       ctx.playSfx('alert');
       state.feedbackText = sim.balanceHint;
       state.feedbackKind = 'warn';
+      reportEngineAi(mission, state, 'balancer_out_of_range', true);
     }
     fb.className = `feedback-banner ${state.feedbackKind}`;
     fbSpan.textContent = pick(state.feedbackText, lang);
@@ -823,6 +867,7 @@ export function renderGenericMission(ctx, mission) {
         ctx.rerender({ allowAutoRead: true });
       } else {
         state.stage = 'stem';
+        reportEngineAi(mission, state, null, false);
         ctx.rerender({ allowAutoRead: true });
       }
     });

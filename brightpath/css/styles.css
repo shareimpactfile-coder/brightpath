@@ -1406,8 +1406,8 @@ input[type="range"].touch-slider::-moz-range-thumb {
 }
 
 .ai-close-btn {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 48px;
+  min-height: 48px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--bg-soft);
@@ -1437,6 +1437,7 @@ input[type="range"].touch-slider::-moz-range-thumb {
 .ai-output-text {
   margin: 0;
   font-size: 0.94rem;
+  line-height: 1.75;
   color: var(--text);
   min-height: 48px;
 }
@@ -1449,9 +1450,9 @@ input[type="range"].touch-slider::-moz-range-thumb {
 
 .ai-listen-btn {
   align-self: flex-start;
-  min-height: 40px;
-  padding: 6px 12px;
-  font-size: 0.84rem;
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
 }
 
 .ai-chips-row {
@@ -1461,7 +1462,7 @@ input[type="range"].touch-slider::-moz-range-thumb {
 }
 
 .ai-chip-btn {
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-bright);
@@ -1469,6 +1470,7 @@ input[type="range"].touch-slider::-moz-range-thumb {
   color: var(--text);
   font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.5;
   cursor: pointer;
   text-align: left;
 }

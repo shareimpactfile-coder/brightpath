@@ -1,5 +1,5 @@
 // BrightPath (အလင်းလမ်း) Service Worker — 100% Offline-First Cache-First Strategy
-const CACHE_VERSION = 'brightpath-v7';
+const CACHE_VERSION = 'brightpath-v8';
 const PRECACHE_URLS = [
   './',
   './index.html',

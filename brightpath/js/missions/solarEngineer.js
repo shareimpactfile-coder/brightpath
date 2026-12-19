@@ -9,8 +9,23 @@ export function createSolarState() {
     batteryPct: 40,
     feedbackKey: 'solar_step_hint_0',
     feedbackKind: 'info',
+    mistakeCount: 0,
     humanityChoice: null
   };
+}
+
+function reportSolarAi(state, lastError = null) {
+  const stageNum = state.stage === 'story' ? 1 : state.stage === 'stem' ? 2 : state.stage === 'humanity' ? 3 : 4;
+  window.BrightPathAI?.reportState({
+    stage: stageNum,
+    metrics: {
+      connectedStep: state.connectedStep,
+      sunLevel: state.sunLevel,
+      batteryPct: Math.round(state.batteryPct)
+    },
+    lastError,
+    mistakeCount: state.mistakeCount || 0
+  });
 }
 
 function storySvg1() {
@@ -109,6 +124,7 @@ export function renderSolarMission(ctx) {
       ],
       onFinish: () => {
         state.stage = 'stem';
+        reportSolarAi(state, null);
         ctx.rerender({ allowAutoRead: true });
       }
     });
@@ -222,6 +238,7 @@ export function renderSolarMission(ctx) {
 
     const handleNodeTap = (nodeId) => {
       if (state.connectedStep >= 4) return;
+      let errCode = null;
       if (nodeId === 'panel' && state.connectedStep === 0) {
         ctx.playSfx('tap');
         state.connectedStep = 1;
@@ -245,14 +262,19 @@ export function renderSolarMission(ctx) {
       } else {
         ctx.playSfx('alert');
         state.feedbackKind = 'warn';
+        state.mistakeCount = (state.mistakeCount || 0) + 1;
         if (state.connectedStep === 1 && (nodeId === 'battery' || nodeId === 'lamp')) {
           state.feedbackKey = 'solar_err_controller_first';
+          errCode = 'err_controller_first';
         } else if (state.connectedStep === 2 && nodeId === 'lamp') {
           state.feedbackKey = 'solar_err_battery_next';
+          errCode = 'err_battery_next';
         } else {
           state.feedbackKey = 'solar_err_wrong_order';
+          errCode = 'err_wrong_order';
         }
       }
+      reportSolarAi(state, errCode);
       ctx.rerender({ allowAutoRead: false });
     };
 
@@ -332,6 +354,7 @@ export function renderSolarMission(ctx) {
         const sp = Math.max(0.35, 1.5 - (state.sunLevel / 100) * 1.1).toFixed(2);
         w.style.animationDuration = `${sp}s`;
       });
+      reportSolarAi(state, null);
     });
 
     if (isComplete) {
@@ -371,8 +394,10 @@ export function renderSolarMission(ctx) {
       ctx.playSfx('tap');
       state.connectedStep = 0;
       state.batteryPct = 40;
+      state.mistakeCount = 0;
       state.feedbackKey = 'solar_step_hint_0';
       state.feedbackKind = 'info';
+      reportSolarAi(state, null);
       ctx.rerender({ allowAutoRead: false });
     });
 
@@ -386,6 +411,7 @@ export function renderSolarMission(ctx) {
       ctx.playSfx('success');
       ctx.stopSpeaking();
       state.stage = 'humanity';
+      reportSolarAi(state, null);
       ctx.rerender({ allowAutoRead: true });
     });
 

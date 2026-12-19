@@ -10,8 +10,24 @@ export function createSpaceState() {
     orbitAchieved: false,
     feedbackKey: 'space_ready_msg',
     feedbackKind: 'info',
+    mistakeCount: 0,
     humanityChoice: null
   };
+}
+
+function reportSpaceAi(state, lastError = null) {
+  const stageNum = state.stage === 'story' ? 1 : state.stage === 'stem' ? 2 : state.stage === 'humanity' ? 3 : 4;
+  window.BrightPathAI?.reportState({
+    stage: stageNum,
+    metrics: {
+      angle: state.angle,
+      thrust: state.thrust,
+      launchStatus: state.launchStatus,
+      orbitAchieved: state.orbitAchieved
+    },
+    lastError,
+    mistakeCount: state.mistakeCount || 0
+  });
 }
 
 function storySvg1() {
@@ -91,6 +107,7 @@ export function renderSpaceMission(ctx) {
       ],
       onFinish: () => {
         state.stage = 'stem';
+        reportSpaceAi(state, null);
         ctx.rerender({ allowAutoRead: true });
       }
     });
@@ -197,6 +214,7 @@ export function renderSpaceMission(ctx) {
       ctx.playSfx('success');
       ctx.stopSpeaking();
       state.stage = 'humanity';
+      reportSpaceAi(state, null);
       ctx.rerender({ allowAutoRead: true });
     });
 
@@ -373,8 +391,10 @@ export function renderSpaceMission(ctx) {
         if (s.step > 8 && r <= R_EARTH) {
           ctx.playSfx('alert');
           state.launchStatus = 'crash';
+          state.mistakeCount = (state.mistakeCount || 0) + 1;
           launchBtn.disabled = false;
           updateFeedbackDom('space_fail_low', 'warn');
+          reportSpaceAi(state, 'crash');
           drawStaticScene(s.trail, { x: s.x, y: s.y }, Math.atan2(s.vy, s.vx), false);
           return;
         }
@@ -383,8 +403,10 @@ export function renderSpaceMission(ctx) {
         if (r > 188) {
           ctx.playSfx('alert');
           state.launchStatus = 'escape';
+          state.mistakeCount = (state.mistakeCount || 0) + 1;
           launchBtn.disabled = false;
           updateFeedbackDom('space_fail_escape', 'warn');
+          reportSpaceAi(state, 'escape');
           drawStaticScene(s.trail, { x: s.x, y: s.y }, Math.atan2(s.vy, s.vx), false);
           return;
         }
@@ -434,13 +456,16 @@ export function renderSpaceMission(ctx) {
           launchBtn.disabled = false;
           ctx.playSfx('success');
           updateFeedbackDom('space_success_orbit', 'success');
+          reportSpaceAi(state, null);
         }
 
         if (s.step >= 290 && !state.orbitAchieved) {
           ctx.playSfx('alert');
           state.launchStatus = 'miss';
+          state.mistakeCount = (state.mistakeCount || 0) + 1;
           launchBtn.disabled = false;
           updateFeedbackDom('space_fail_miss', 'warn');
+          reportSpaceAi(state, 'miss');
           return;
         }
 
@@ -462,6 +487,7 @@ export function renderSpaceMission(ctx) {
       if (state.launchStatus === 'ready') {
         drawStaticScene();
       }
+      reportSpaceAi(state, null);
     });
 
     thrustSlider.addEventListener('input', (e) => {
@@ -471,6 +497,7 @@ export function renderSpaceMission(ctx) {
       if (state.launchStatus === 'ready') {
         drawStaticScene();
       }
+      reportSpaceAi(state, null);
     });
 
     launchBtn.addEventListener('click', startLaunch);

@@ -148,6 +148,7 @@ function updateTopBar() {
     profileSwitcherBtn.classList.add('hidden');
   }
 
+  aiMentor.setActiveProfile(activeProfile ? activeProfile.id : null);
   aiMentor.setLanguage(lang);
 }
 
@@ -2078,53 +2079,269 @@ function buildMissionUiHelpers(ctxBase) {
   };
 }
 
+function engineConceptTag(engine, missionId) {
+  if (missionId === 'solar' || engine === 'circuit') return 'circuits';
+  if (missionId === 'doctor') return 'hydration_chemistry';
+  if (missionId === 'water_chemist') return 'filtration';
+  if (missionId === 'space' || engine === 'physics') return 'orbital_physics';
+  if (engine === 'lab') return 'lab_ratios';
+  return 'balance_systems';
+}
+
+function buildEngineRelatedConcepts(mission) {
+  const bridges = [];
+  if (mission.engine === 'circuit') {
+    bridges.push({
+      tag: 'circuits',
+      linkText: {
+        my: 'Solar Engineer ထဲက ဘေးကင်းသော ဆားကစ်အစီအစဉ် သဘောတရားနဲ့ တူညီပါတယ်!',
+        en: 'Remember how safe circuit order protected the LED in Solar Engineer? Same principle here!'
+      }
+    });
+  } else if (mission.engine === 'lab') {
+    bridges.push({
+      tag: 'hydration_chemistry',
+      linkText: {
+        my: 'Village Doctor ထဲက တိကျသော ဓာတ်ဆားအချိုးအစားလိုပဲ ဒီဓာတ်ခွဲခန်းမှာလည်း အချိုးတိကျဖို့ လိုပါတယ်!',
+        en: 'Just like mixing exact ORS ratios in Village Doctor, precision keeps this formula safe!'
+      }
+    });
+  } else if (mission.engine === 'physics') {
+    bridges.push({
+      tag: 'orbital_physics',
+      linkText: {
+        my: 'Space Explorer ထဲက ထောင့်နဲ့ တွန်းကန်အား ဟန်ချက်ညီမှု သဘောတရားနဲ့ ဆက်စပ်နေပါတယ်!',
+        en: 'This builds directly on balancing angle and thrust from Space Explorer!'
+      }
+    });
+  } else if (mission.engine === 'balancer') {
+    bridges.push({
+      tag: 'filtration',
+      linkText: {
+        my: 'စနစ်တစ်ခု ဟန်ချက်ညီဖို့ အချက်အလက်အားလုံး စိမ်းရောင်ဇုန်ထဲ ထားရတာ Water Chemist နဲ့ ဆင်တူပါတယ်!',
+        en: 'Just like balancing water treatment steps, keep every subsystem inside its safe green window!'
+      }
+    });
+  }
+  return bridges;
+}
+
 function registerBuiltinMissionAiContext(mission) {
   if (!mission) return;
   if (mission.id === 'solar') {
     aiMentor.registerContext({
       missionId: 'solar',
+      conceptTag: 'circuits',
       title: mission.title,
       goal: { my: t('solar_sim_instruction', 'my'), en: t('solar_sim_instruction', 'en') },
       scienceConcept: { my: t('solar_intro_2_text', 'my'), en: t('solar_intro_2_text', 'en') },
-      hintTier1: { my: t('solar_step_hint_1', 'my'), en: t('solar_step_hint_1', 'en') },
-      hintTier2: { my: `${t('solar_step_hint_2', 'my')} → ${t('solar_step_hint_3', 'my')}`, en: `${t('solar_step_hint_2', 'en')} Then tap LED Lamp.` },
-      realWorld: { my: t('solar_takeaway', 'my'), en: t('solar_takeaway', 'en') }
+      hintTier1: { my: t('solar_step_hint_0', 'my'), en: t('solar_step_hint_0', 'en') },
+      hintTier2: { my: `${t('solar_step_hint_1', 'my')} → ${t('solar_step_hint_2', 'my')}`, en: `${t('solar_step_hint_1', 'en')} Then wire the Battery.` },
+      hintTier3: {
+        my: 'အစီအစဉ်: ၁) ဆိုလာပြား ☀️ → ၂) ထိန်းချုပ်စက် 🎛️ → ၃) ဘက်ထရီ 🔋 → ၄) LED မီးလုံး 💡 နှိပ်ပြီး နေရောင်ခြည်စလိုက်ဒါ စမ်းကြည့်ပါ။',
+        en: 'Exact order: 1) Solar Panel ☀️ → 2) Charge Controller 🎛️ → 3) Battery 🔋 → 4) LED Lamp 💡, then test the Sun Brightness slider.'
+      },
+      realWorld: { my: t('solar_takeaway', 'my'), en: t('solar_takeaway', 'en') },
+      mistakes: {
+        err_controller_first: { my: t('solar_err_controller_first', 'my'), en: t('solar_err_controller_first', 'en') },
+        err_battery_next: { my: t('solar_err_battery_next', 'my'), en: t('solar_err_battery_next', 'en') },
+        err_wrong_order: { my: t('solar_err_wrong_order', 'my'), en: t('solar_err_wrong_order', 'en') }
+      },
+      diagnose: (metrics = {}, l = 'en') => {
+        const step = Number(metrics.connectedStep || 0);
+        const sun = Number(metrics.sunLevel ?? 75);
+        if (step === 0) return l === 'my' ? 'အစိတ်အပိုင်း ၀/၄ ပဲ ဆက်ရသေးတယ်။ ဆိုလာပြား ☀️ ကို အရင်နှိပ်ပါ။' : 'Circuit is at 0/4. Tap the Solar Panel ☀️ first to generate DC voltage.';
+        if (step === 1) return l === 'my' ? `ဆိုလာပြားပြီးရင် (${sun}% နေရောင်) ဗို့အားမလွန်အောင် ထိန်းချုပ်စက် 🎛️ ကို ဆက်ပါ။` : `Solar Panel connected (${sun}% sun). Next wire the Charge Controller 🎛️ to protect the battery.`;
+        if (step === 2) return l === 'my' ? 'ထိန်းချုပ်စက်ပြီးရင် စွမ်းအင်သိမ်းဖို့ ဘက်ထရီ 🔋 ကို ဆက်ပါ။' : 'Controller wired! Next tap the Battery 🔋 so daytime energy is stored safely.';
+        if (step === 3) return l === 'my' ? 'ဘက်ထရီပြီးပါပြီ! နောက်ဆုံး LED မီးလုံး 💡 ကို နှိပ်ပြီး ဆားကစ်ပိတ်လိုက်ပါ။' : 'Battery wired! Tap the LED Lamp 💡 to close the circuit loop.';
+        if (step >= 4 && sun <= 5) return l === 'my' ? `ဆားကစ်ပြည့်စုံပြီ! နေရောင်ခြည် (${sun}%) နည်းနေလို့ စလိုက်ဒါကို တိုးကြည့်ပါ။` : `Circuit closed! Sun brightness is ${sun}%—slide it higher to see charging current rise.`;
+        return '';
+      }
     });
     return;
   }
   if (mission.id === 'doctor') {
     aiMentor.registerContext({
       missionId: 'doctor',
+      conceptTag: 'hydration_chemistry',
+      relatedConcepts: [
+        {
+          tag: 'filtration',
+          linkText: {
+            my: 'ရေသန့် ဓာတုပညာရှင်ထဲကလို သန့်ရှင်းသောရေ ၁ လီတာက ဓာတ်ဆားရည်ရဲ့ အခြေခံပါပဲ!',
+            en: 'Just like Clean Water Chemist taught us, clean 1 L water is the safe base for ORS!'
+          }
+        }
+      ],
       title: mission.title,
       goal: { my: t('doctor_step1_title', 'my'), en: t('doctor_step1_title', 'en') },
       scienceConcept: { my: t('doctor_intro_2_text', 'my'), en: t('doctor_intro_2_text', 'en') },
       hintTier1: { my: t('doctor_recipe_guide', 'my'), en: t('doctor_recipe_guide', 'en') },
       hintTier2: { my: t('doctor_warn_too_salty', 'my'), en: t('doctor_warn_too_salty', 'en') },
-      realWorld: { my: t('doctor_takeaway', 'my'), en: t('doctor_takeaway', 'en') }
+      hintTier3: {
+        my: '၁) အပူချိန်တိုင်းကိရိယာဖြင့် 38.8°C တိုင်းပါ → ၂) ရေ ၁ လီတာ + ဆား ½ ဇွန်း + သကြား ၆ ဇွန်း ထည့်၍ ဖျော်ပါ။',
+        en: '1) Measure fever (38.8°C) → 2) Add 1 L Water + ½ spoon Salt (1 tap) + 6 spoons Sugar (6 taps), then Mix ORS.'
+      },
+      realWorld: { my: t('doctor_takeaway', 'my'), en: t('doctor_takeaway', 'en') },
+      mistakes: {
+        no_water: { my: t('doctor_warn_no_water', 'my'), en: t('doctor_warn_no_water', 'en') },
+        too_salty: { my: t('doctor_warn_too_salty', 'my'), en: t('doctor_warn_too_salty', 'en') },
+        unbalanced: { my: t('doctor_warn_unbalanced', 'my'), en: t('doctor_warn_unbalanced', 'en') }
+      },
+      diagnose: (metrics = {}, l = 'en') => {
+        if (metrics.stemSubStep === 1 && !metrics.feverChecked) {
+          return l === 'my' ? 'အဆင့် ၁: အပူချိန်တိုင်းကိရိယာကို နှိပ် သို့ ဆွဲပြီး လူနာအဖျား တိုင်းကြည့်ပါ။' : 'Step 1: Tap or drag the thermometer onto the patient to check their fever.';
+        }
+        const w = Number(metrics.waterLiters || 0);
+        const sa = Number(metrics.saltSpoons || 0);
+        const su = Number(metrics.sugarSpoons || 0);
+        if (sa > 0.5) {
+          return l === 'my' ? `လက်ရှိ ဆား ${sa} ဇွန်းဖြစ်နေလို့ များသွားပါပြီ (½ ဇွန်းပဲလို)! "အိုးဆေးမယ်" နှိပ်ပြီး ပြန်စပါ။` : `Salt is ${sa} spoons (target is ½)! Tap Rinse Pitcher and add Salt only once.`;
+        }
+        if (su > 6) {
+          return l === 'my' ? `သကြား ${su}/6 ဇွန်း ကျော်သွားပါပြီ! အိုးဆေးပြီး ပြန်ချိန်ပါ။` : `Sugar is ${su}/6 spoons (too high). Rinse Pitcher and tap Sugar 6 times.`;
+        }
+        if (w < 1) {
+          return l === 'my' ? 'ရေသန့် 0/1 L ဖြစ်နေပါတယ် — "ရေသန့် ၁ လီတာ" ကို အရင်ထည့်ပါ။' : `Clean Water is ${w}/1 L—add 1 Liter of Clean Water first.`;
+        }
+        if (sa < 0.5 || su < 6) {
+          return l === 'my' ? `လက်ရှိ: ရေ ${w}/1 L, ဆား ${sa}/0.5, သကြား ${su}/6။ ကျန်နေသေးတာ ထပ်ဖြည့်ပါ!` : `Current mix: Water ${w}/1 L, Salt ${sa}/0.5, Sugar ${su}/6. Top up the missing spoons!`;
+        }
+        return '';
+      }
     });
     return;
   }
   if (mission.id === 'space') {
     aiMentor.registerContext({
       missionId: 'space',
+      conceptTag: 'orbital_physics',
+      relatedConcepts: [
+        {
+          tag: 'circuits',
+          linkText: {
+            my: 'Solar Engineer မှာလိုပဲ ဒုံးပျံနဲ့ အာကာသစခန်းဟာ ဆိုလာစွမ်းအင်ကို ဟန်ချက်ညီညီ သုံးစွဲရပါတယ်!',
+            en: 'Just like Solar Engineer, orbital stations rely on solar panels and careful resource balance!'
+          }
+        }
+      ],
       title: mission.title,
       goal: { my: t('space_sim_instruction', 'my'), en: t('space_sim_instruction', 'en') },
       scienceConcept: { my: t('space_intro_1_text', 'my'), en: t('space_intro_1_text', 'en') },
       hintTier1: { my: t('space_fail_miss', 'my'), en: t('space_fail_miss', 'en') },
-      hintTier2: { my: 'ထောင့် 60° နဲ့ လောင်စာအား 66% ကို စမ်းကြည့်ပါ။', en: 'Try Launch Angle around 60° and Fuel Thrust around 66%.' },
-      realWorld: { my: t('space_takeaway', 'my'), en: t('space_takeaway', 'en') }
+      hintTier2: { my: 'ထောင့် 52°–66° နဲ့ လောင်စာအား 58%–74% ကြား ချိန်ကြည့်ပါ။', en: 'Aim Launch Angle between 52°–66° and Fuel Thrust between 58%–74%.' },
+      hintTier3: { my: 'လွှတ်တင်ထောင့် 60° နဲ့ လောင်စာအား 66% ထားပြီး "ဒုံးပျံ လွှတ်တင်မယ်" ကို နှိပ်ပါ။', en: 'Set Launch Angle to 60° and Fuel Thrust to 66%, then tap LAUNCH.' },
+      realWorld: { my: t('space_takeaway', 'my'), en: t('space_takeaway', 'en') },
+      mistakes: {
+        crash: { my: t('space_fail_low', 'my'), en: t('space_fail_low', 'en') },
+        escape: { my: t('space_fail_escape', 'my'), en: t('space_fail_escape', 'en') },
+        miss: { my: t('space_fail_miss', 'my'), en: t('space_fail_miss', 'en') }
+      },
+      diagnose: (metrics = {}, l = 'en') => {
+        const ang = Number(metrics.angle ?? 60);
+        const thr = Number(metrics.thrust ?? 66);
+        if (metrics.launchStatus === 'crash' || thr < 58) {
+          return l === 'my' ? `လက်ရှိ ထောင့် ${ang}° / အား ${thr}% — တွန်းကန်အား နည်းနေလို့ ဆွဲငင်အားက ပြန်ဆွဲချပါတယ်။ အား 58%–74% ထိ တိုးပါ။` : `Angle ${ang}° / Thrust ${thr}% is underpowered—gravity pulled it back. Raise Thrust to 58%–74%.`;
+        }
+        if (metrics.launchStatus === 'escape' || thr > 74) {
+          return l === 'my' ? `လက်ရှိ ထောင့် ${ang}° / အား ${thr}% — အရှိန်များပြီး ပတ်လမ်းကျော်ထွက်သွားပါတယ်။ အား 58%–74% ကြား လျှော့ပါ။` : `Angle ${ang}° / Thrust ${thr}% escaped orbit! Lower Thrust into 58%–74%.`;
+        }
+        if (ang < 52 || ang > 66) {
+          return l === 'my' ? `လက်ရှိ ထောင့် ${ang}° ဟာ ပတ်လမ်းထောင့် (52°–66°) ပြင်ပ ရောက်နေပါတယ်။` : `Launch Angle ${ang}° is outside the 52°–66° orbital window.`;
+        }
+        return '';
+      }
     });
     return;
   }
 
   aiMentor.registerContext({
     missionId: mission.id,
+    conceptTag: engineConceptTag(mission.engine, mission.id),
+    relatedConcepts: buildEngineRelatedConcepts(mission),
     title: mission.title,
     goal: mission.sim?.instruction || mission.tagline,
     scienceConcept: mission.intro?.[0]?.text || mission.tagline,
     hintTier1: mission.sim?.guideMsg || mission.sim?.recipeGuide || mission.sim?.readyMsg || mission.sim?.stepHints?.[0] || mission.tagline,
     hintTier2: mission.sim?.balanceHint || mission.sim?.overWarning || mission.sim?.highHint || mission.sim?.safetyWarning || mission.sim?.successMsg || mission.tagline,
-    realWorld: mission.reward?.takeaway || mission.tagline
+    hintTier3: (() => {
+      const sim = mission.sim || {};
+      if (mission.engine === 'circuit' && Array.isArray(sim.nodes)) {
+        const mySeq = sim.nodes.map((n, i) => `${i + 1}) ${pick(n.label, 'my')}`).join(' → ');
+        const enSeq = sim.nodes.map((n, i) => `${i + 1}) ${pick(n.label, 'en')}`).join(' → ');
+        return { my: `အစီအစဉ်: ${mySeq}`, en: `Exact order: ${enSeq}` };
+      }
+      if (mission.engine === 'lab' && Array.isArray(sim.items)) {
+        const mySeq = sim.items.map((it) => `${pick(it.label, 'my')} ${it.target} ${pick(it.unit, 'my')}`).join(' + ');
+        const enSeq = sim.items.map((it) => `${it.target} ${pick(it.unit, 'en')} ${pick(it.label, 'en')}`).join(' + ');
+        return { my: `တိကျသောအချိုး: ${mySeq}`, en: `Exact formula: ${enSeq}` };
+      }
+      if (mission.engine === 'physics') {
+        const a = sim.targetAngleRange || [40, 60];
+        const p = sim.targetPowerRange || [50, 75];
+        return {
+          my: `${pick(sim.angleLabel, 'my')} ${a[0]}°–${a[1]}° နှင့် ${pick(sim.powerLabel, 'my')} ${p[0]}%–${p[1]}% ကြား ထားပြီး စမ်းကြည့်ပါ။`,
+          en: `Set ${pick(sim.angleLabel, 'en')} to ${a[0]}°–${a[1]}° and ${pick(sim.powerLabel, 'en')} to ${p[0]}%–${p[1]}%, then launch.`
+        };
+      }
+      if (mission.engine === 'balancer' && Array.isArray(sim.controls)) {
+        const mySeq = sim.controls.map((c) => `${pick(c.label, 'my')} (${c.targetRange[0]}–${c.targetRange[1]}%)`).join(', ');
+        const enSeq = sim.controls.map((c) => `${pick(c.label, 'en')} (${c.targetRange[0]}–${c.targetRange[1]}%)`).join(', ');
+        return { my: `စိမ်းရောင်ဇုန်များ: ${mySeq}`, en: `Target green zones: ${enSeq}` };
+      }
+      return mission.tagline;
+    })(),
+    realWorld: mission.reward?.takeaway || mission.tagline,
+    diagnose: (metrics = {}, l = 'en') => {
+      const sim = mission.sim || {};
+      if (mission.engine === 'circuit' && Array.isArray(sim.nodes)) {
+        const step = Number(metrics.circuitStep || 0);
+        if (step < sim.nodes.length) {
+          const expected = sim.nodes[step];
+          return l === 'my'
+            ? `ဆားကစ်အဆင့် ${step}/4 ပြီးပြီ။ နောက်တစ်ခုအဖြစ် "${pick(expected.label, 'my')}" (${expected.icon}) ကို နှိပ်ပါ။`
+            : `Circuit is at ${step}/4. Next tap "${pick(expected.label, 'en')}" (${expected.icon}).`;
+        }
+      }
+      if (mission.engine === 'lab' && Array.isArray(sim.items) && Array.isArray(metrics.amounts)) {
+        const over = sim.items.find((it, i) => metrics.amounts[i] > it.target);
+        if (over) {
+          const idx = sim.items.indexOf(over);
+          return l === 'my'
+            ? `${pick(over.label, 'my')} များသွားပါပြီ (${metrics.amounts[idx]}/${over.target})! Reset နှိပ်ပြီး ပြန်စပါ။`
+            : `${pick(over.label, 'en')} is too high (${metrics.amounts[idx]}/${over.target})! Tap Reset and measure carefully.`;
+        }
+        const under = sim.items.find((it, i) => metrics.amounts[i] < it.target);
+        if (under) {
+          const idx = sim.items.indexOf(under);
+          return l === 'my'
+            ? `${pick(under.label, 'my')} လိုနေပါသေးတယ် (${metrics.amounts[idx]}/${under.target} ${pick(under.unit, 'my')})။`
+            : `${pick(under.label, 'en')} needs more (${metrics.amounts[idx]}/${under.target} ${pick(under.unit, 'en')}).`;
+        }
+      }
+      if (mission.engine === 'physics') {
+        const aR = sim.targetAngleRange || [40, 60];
+        const pR = sim.targetPowerRange || [50, 75];
+        const ang = Number(metrics.angle ?? sim.defaultAngle ?? 45);
+        const pow = Number(metrics.power ?? sim.defaultPower ?? 50);
+        const issues = [];
+        if (ang < aR[0]) issues.push(l === 'my' ? `ထောင့် (${ang}°) နည်းနေလို့ ${aR[0]}°–${aR[1]}° ထိ တိုးပါ` : `Angle (${ang}°) is too low—raise into ${aR[0]}°–${aR[1]}°`);
+        else if (ang > aR[1]) issues.push(l === 'my' ? `ထောင့် (${ang}°) မြင့်နေလို့ ${aR[0]}°–${aR[1]}° ထိ လျှော့ပါ` : `Angle (${ang}°) is too high—lower into ${aR[0]}°–${aR[1]}°`);
+        if (pow < pR[0]) issues.push(l === 'my' ? `အား (${pow}%) နည်းနေလို့ ${pR[0]}%–${pR[1]}% ထိ တိုးပါ` : `Power (${pow}%) is too low—raise into ${pR[0]}%–${pR[1]}%`);
+        else if (pow > pR[1]) issues.push(l === 'my' ? `အား (${pow}%) များနေလို့ ${pR[0]}%–${pR[1]}% ထိ လျှော့ပါ` : `Power (${pow}%) is too high—lower into ${pR[0]}%–${pR[1]}%`);
+        if (issues.length > 0) return issues.join(' • ');
+      }
+      if (mission.engine === 'balancer' && Array.isArray(sim.controls) && Array.isArray(metrics.values)) {
+        const off = [];
+        sim.controls.forEach((c, i) => {
+          const v = Number(metrics.values[i] ?? 50);
+          if (v < c.targetRange[0]) off.push(l === 'my' ? `${pick(c.label, 'my')} (${v}%) တိုးပါ → ${c.targetRange[0]}–${c.targetRange[1]}%` : `Raise ${pick(c.label, 'en')} (${v}% → ${c.targetRange[0]}–${c.targetRange[1]}%)`);
+          else if (v > c.targetRange[1]) off.push(l === 'my' ? `${pick(c.label, 'my')} (${v}%) လျှော့ပါ → ${c.targetRange[0]}–${c.targetRange[1]}%` : `Lower ${pick(c.label, 'en')} (${v}% → ${c.targetRange[0]}–${c.targetRange[1]}%)`);
+        });
+        if (off.length > 0) return off.join(' • ');
+      }
+      return '';
+    }
   });
 }
 
@@ -2165,10 +2382,16 @@ function renderActiveMission(allowAutoRead = false) {
         mission.stemBadge.id,
         mission.humanityBadge.id
       );
+      aiMentor.recordMasteredConcept(
+        profile.id,
+        engineConceptTag(mission.engine, mission.id),
+        { missionId: mission.id, title: mission.title }
+      );
       updateTopBar();
     },
     exitToHub: () => {
       stopSpeaking();
+      aiMentor.clearContext();
       appState.view = 'hub';
       appState.activeMissionId = null;
       appState.missionState = null;
@@ -2321,6 +2544,12 @@ async function renderCustomMissionShell() {
         stemBadgeMeta: stemMeta,
         heartBadgeMeta: heartMeta
       });
+      if (aiMentor.context?.conceptTag) {
+        aiMentor.recordMasteredConcept(currentProf.id, aiMentor.context.conceptTag, {
+          missionId: pack.id,
+          title: pack.title
+        });
+      }
       updateTopBar();
       return res;
     },

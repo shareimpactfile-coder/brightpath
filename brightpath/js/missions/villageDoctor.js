@@ -12,8 +12,26 @@ export function createDoctorState() {
     orsComplete: false,
     feedbackKey: 'doctor_patient_ok',
     feedbackKind: 'info',
+    mistakeCount: 0,
     humanityChoice: null
   };
+}
+
+function reportDoctorAi(state, lastError = null) {
+  const stageNum = state.stage === 'story' ? 1 : state.stage === 'stem' ? (state.stemSubStep === 2 ? 2.5 : 2) : state.stage === 'humanity' ? 3 : 4;
+  window.BrightPathAI?.reportState({
+    stage: stageNum,
+    metrics: {
+      stemSubStep: state.stemSubStep,
+      feverChecked: state.feverChecked,
+      waterLiters: state.waterLiters,
+      saltSpoons: state.saltSpoons,
+      sugarSpoons: state.sugarSpoons,
+      orsComplete: state.orsComplete
+    },
+    lastError,
+    mistakeCount: state.mistakeCount || 0
+  });
 }
 
 function storySvg1() {
@@ -88,6 +106,7 @@ export function renderDoctorMission(ctx) {
       ],
       onFinish: () => {
         state.stage = 'stem';
+        reportDoctorAi(state, null);
         ctx.rerender({ allowAutoRead: true });
       }
     });
@@ -165,6 +184,7 @@ export function renderDoctorMission(ctx) {
         state.feverChecked = true;
         state.feedbackKey = 'doctor_patient_fever';
         state.feedbackKind = 'warn';
+        reportDoctorAi(state, null);
         ctx.rerender({ allowAutoRead: true });
       };
 
@@ -220,6 +240,7 @@ export function renderDoctorMission(ctx) {
         state.stemSubStep = 2;
         state.feedbackKey = 'doctor_recipe_guide';
         state.feedbackKind = 'info';
+        reportDoctorAi(state, null);
         ctx.rerender({ allowAutoRead: true });
       });
 
@@ -306,6 +327,7 @@ export function renderDoctorMission(ctx) {
       state.waterLiters = 1;
       state.feedbackKey = 'doctor_recipe_guide';
       state.feedbackKind = 'info';
+      reportDoctorAi(state, null);
       ctx.rerender({ allowAutoRead: false });
     });
 
@@ -318,10 +340,13 @@ export function renderDoctorMission(ctx) {
       state.saltSpoons = Number((state.saltSpoons + 0.5).toFixed(1));
       if (state.saltSpoons > 0.5) {
         ctx.playSfx('alert');
+        state.mistakeCount = (state.mistakeCount || 0) + 1;
         state.feedbackKey = 'doctor_warn_too_salty';
         state.feedbackKind = 'warn';
+        reportDoctorAi(state, 'too_salty');
       } else {
         ctx.playSfx('tap');
+        reportDoctorAi(state, null);
       }
       ctx.rerender({ allowAutoRead: false });
     });
@@ -336,8 +361,12 @@ export function renderDoctorMission(ctx) {
       state.sugarSpoons += 1;
       if (state.sugarSpoons > 6) {
         ctx.playSfx('alert');
+        state.mistakeCount = (state.mistakeCount || 0) + 1;
         state.feedbackKey = 'doctor_warn_unbalanced';
         state.feedbackKind = 'warn';
+        reportDoctorAi(state, 'unbalanced');
+      } else {
+        reportDoctorAi(state, null);
       }
       ctx.rerender({ allowAutoRead: false });
     });
@@ -359,6 +388,7 @@ export function renderDoctorMission(ctx) {
       state.orsComplete = false;
       state.feedbackKey = 'doctor_recipe_guide';
       state.feedbackKind = 'info';
+      reportDoctorAi(state, null);
       ctx.rerender({ allowAutoRead: false });
     });
 
@@ -368,14 +398,19 @@ export function renderDoctorMission(ctx) {
     mixBtn.disabled = state.orsComplete;
     mixBtn.textContent = t('doctor_mix_btn');
     mixBtn.addEventListener('click', () => {
+      let errCode = null;
       if (state.waterLiters < 1) {
         ctx.playSfx('alert');
+        state.mistakeCount = (state.mistakeCount || 0) + 1;
         state.feedbackKey = 'doctor_warn_no_water';
         state.feedbackKind = 'warn';
+        errCode = 'no_water';
       } else if (state.saltSpoons > 0.5) {
         ctx.playSfx('alert');
+        state.mistakeCount = (state.mistakeCount || 0) + 1;
         state.feedbackKey = 'doctor_warn_too_salty';
         state.feedbackKind = 'warn';
+        errCode = 'too_salty';
       } else if (state.waterLiters === 1 && state.saltSpoons === 0.5 && state.sugarSpoons === 6) {
         ctx.playSfx('success');
         state.orsComplete = true;
@@ -383,9 +418,12 @@ export function renderDoctorMission(ctx) {
         state.feedbackKind = 'success';
       } else {
         ctx.playSfx('alert');
+        state.mistakeCount = (state.mistakeCount || 0) + 1;
         state.feedbackKey = 'doctor_warn_unbalanced';
         state.feedbackKind = 'warn';
+        errCode = 'unbalanced';
       }
+      reportDoctorAi(state, errCode);
       ctx.rerender({ allowAutoRead: true });
     });
 
@@ -410,6 +448,7 @@ export function renderDoctorMission(ctx) {
       ctx.playSfx('success');
       ctx.stopSpeaking();
       state.stage = 'humanity';
+      reportDoctorAi(state, null);
       ctx.rerender({ allowAutoRead: true });
     });
 
