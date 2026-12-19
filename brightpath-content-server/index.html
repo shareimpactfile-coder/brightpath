@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrightPath Content Server (အလင်းလမ်း)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'%3E%3Cpath d='M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card">
+      <div>
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z" />
+            </svg>
+          </div>
+          <div>
+            <h1>BrightPath Content Server</h1>
+            <p class="subtitle">အလင်းလမ်း Offline-First STEM &amp; Humanity Pack Repository</p>
+          </div>
+        </div>
+        <div class="status-pills">
+          <span class="pill ok" id="health-pill">Server Online ✓</span>
+          <span class="pill" id="cors-pill">Checking CORS...</span>
+          <span class="pill" id="version-pill">Catalog v—</span>
+          <span class="pill" id="count-pill">0 Packs</span>
+        </div>
+      </div>
+
+      <div class="url-box">
+        <div class="url-display" id="server-url-text"></div>
+        <button type="button" class="btn primary" id="copy-url-btn">📋 Copy Server URL</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-bar">
+        <h2>Hosted Offline Packs (<span id="pack-count-heading">0</span>)</h2>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="my">မြန်မာ (MY)</button>
+        </div>
+      </div>
+      <div class="pack-grid" id="pack-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="preview-modal" aria-hidden="true">
+    <div class="modal-shell">
+      <div class="modal-top">
+        <strong id="preview-title">Pack Preview</strong>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <div class="lang-toggle">
+            <button type="button" class="lang-btn active" data-modal-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-modal-lang="my">MY</button>
+          </div>
+          <button type="button" class="btn" id="close-preview-btn">✕ Close</button>
+        </div>
+      </div>
+      <div id="preview-stage"></div>
+      <div id="preview-toast" class="toast" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    let currentLang = 'en';
+    let catalogData = null;
+    let activeMissionHandle = null;
+
+    const serverUrl = window.location.origin + window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
+    const urlTextEl = document.getElementById('server-url-text');
+    const copyBtn = document.getElementById('copy-url-btn');
+    const corsPill = document.getElementById('cors-pill');
+    const versionPill = document.getElementById('version-pill');
+    const countPill = document.getElementById('count-pill');
+    const countHeading = document.getElementById('pack-count-heading');
+    const packGrid = document.getElementById('pack-grid');
+
+    const modal = document.getElementById('preview-modal');
+    const previewTitle = document.getElementById('preview-title');
+    const previewStage = document.getElementById('preview-stage');
+    const previewToast = document.getElementById('preview-toast');
+    const closePreviewBtn = document.getElementById('close-preview-btn');
+
+    urlTextEl.textContent = serverUrl;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(serverUrl);
+        copyBtn.textContent = '✓ Copied Server URL';
+        setTimeout(() => { copyBtn.textContent = '📋 Copy Server URL'; }, 2200);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(urlTextEl);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        copyBtn.textContent = '✓ Selected URL';
+        setTimeout(() => { copyBtn.textContent = '📋 Copy Server URL'; }, 2200);
+      }
+    });
+
+    function playTone(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const freqs = { tap: 520, success: 660, warning: 240, celebrate: 880 };
+        osc.frequency.value = freqs[type] || 440;
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch (_) {}
+    }
+
+    function speakText(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = currentLang === 'my' ? 'my-MM' : 'en-US';
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      previewToast.textContent = msg;
+      previewToast.style.display = 'block';
+    }
+
+    function closeModal() {
+      if (activeMissionHandle?.unmount) {
+        activeMissionHandle.unmount();
+        activeMissionHandle = null;
+      }
+      previewStage.innerHTML = '';
+      previewToast.style.display = 'none';
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    closePreviewBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function syncLangButtons() {
+      document.querySelectorAll('[data-lang], [data-modal-lang]').forEach((btn) => {
+        const bLang = btn.getAttribute('data-lang') || btn.getAttribute('data-modal-lang');
+        btn.classList.toggle('active', bLang === currentLang);
+      });
+    }
+
+    document.querySelectorAll('[data-lang], [data-modal-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.getAttribute('data-lang') || btn.getAttribute('data-modal-lang');
+        syncLangButtons();
+        renderPacks();
+        if (activeMissionHandle?.onLanguageChange) {
+          activeMissionHandle.onLanguageChange(currentLang);
+        }
+      });
+    });
+
+    async function previewPack(item) {
+      closeModal();
+      previewTitle.textContent = item.title?.[currentLang] || item.title?.en || item.id;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+
+      if (item.type === 'custom_mission') {
+        const mod = await import(item.entryUrl);
+        activeMissionHandle = mod.mountMission(previewStage, {
+          lang: currentLang,
+          playSound: playTone,
+          playAudio: (_url, fallback) => speakText(fallback || ''),
+          speakText,
+          completeMission: ({ stars, stemBadge, heartBadge }) => {
+            showToast(`Completed! +${stars} Dream Stars · STEM: ${stemBadge} · Humanity: ${heartBadge}`);
+          },
+          exitToHub: closeModal
+        });
+      } else if (item.type === 'storybook' || item.type === 'cartoon') {
+        const res = await fetch(item.url || item.entryUrl);
+        const book = await res.json();
+        let pageIdx = 0;
+
+        const renderBook = () => {
+          const page = book.pages[pageIdx];
+          const isCartoon = item.type === 'cartoon';
+          const bgStyle = isCartoon && page.bg ? `background:${page.bg}; border-color:${page.accent || 'var(--border)'};` : '';
+          const accentColor = (isCartoon && page.accent) ? page.accent : '#38bdf8';
+          const bubbleText = page.bubble ? (page.bubble[currentLang] || page.bubble.en || '') : '';
+          const titleText = page.title?.[currentLang] || page.title?.en || '';
+          const bodyText = page.text?.[currentLang] || page.text?.en || '';
+
+          previewStage.innerHTML = `
+            <div class="book-viewer" style="${bgStyle}">
+              <div class="book-svg" style="border-color:${accentColor};">${page.svg}</div>
+              <div class="cartoon-panel-header">
+                ${page.emoji ? `<span style="font-size:1.35rem;">${page.emoji}</span>` : ''}
+                <h3 style="margin:0; color:${isCartoon ? accentColor : 'var(--text)'};">${page.pageNumber}. ${titleText}</h3>
+              </div>
+              <p style="margin:0; color:#e2e8f0;">${bodyText}</p>
+              ${isCartoon && page.bubble ? `
+                <button type="button" class="cartoon-bubble" id="cartoon-bubble-btn" style="border-color:${accentColor};">
+                  <span>
+                    <span class="cartoon-bubble-char" style="color:${accentColor};">💬 ${page.bubble.character || 'Speaker'}</span>
+                    <span style="font-size:0.94rem; line-height:1.5;">“${bubbleText}”</span>
+                  </span>
+                  <span style="font-size:1.05rem; flex-shrink:0;" aria-hidden="true">🔊</span>
+                </button>
+              ` : ''}
+              <div class="book-controls">
+                <button type="button" class="btn" id="book-prev" ${pageIdx === 0 ? 'disabled' : ''}>← Prev</button>
+                <span style="color:#94a3b8; font-size:0.86rem;">Page ${pageIdx + 1} / ${book.pages.length}</span>
+                <button type="button" class="btn" id="book-next" ${pageIdx === book.pages.length - 1 ? 'disabled' : ''}>Next →</button>
+              </div>
+            </div>
+          `;
+          const bubbleBtn = previewStage.querySelector('#cartoon-bubble-btn');
+          if (bubbleBtn) {
+            bubbleBtn.addEventListener('click', () => {
+              playTone('tap');
+              speakText(bubbleText);
+            });
+          }
+          previewStage.querySelector('#book-prev').addEventListener('click', () => {
+            if (pageIdx > 0) { playTone('tap'); pageIdx--; renderBook(); }
+          });
+          previewStage.querySelector('#book-next').addEventListener('click', () => {
+            if (pageIdx < book.pages.length - 1) { playTone('tap'); pageIdx++; renderBook(); }
+          });
+        };
+
+        renderBook();
+        activeMissionHandle = {
+          onLanguageChange: () => renderBook(),
+          unmount: () => { previewStage.innerHTML = ''; }
+        };
+      }
+    }
+
+    function renderPacks() {
+      if (!catalogData) return;
+      const items = catalogData.items || [];
+      countHeading.textContent = String(items.length);
+      countPill.textContent = `${items.length} Hosted Packs`;
+
+      packGrid.innerHTML = '';
+      for (const item of items) {
+        const card = document.createElement('article');
+        card.className = 'pack-card';
+        const title = item.title?.[currentLang] || item.title?.en || item.id;
+        const desc = item.description?.[currentLang] || item.description?.en || '';
+        const icon = item.icon ? `${item.icon} ` : '';
+        card.innerHTML = `
+          <div>
+            <span class="pack-type ${item.type}">${item.type.replace('_', ' ')}</span>
+            <h3 class="pack-title">${icon}${title}</h3>
+            <p class="pack-desc">${desc}</p>
+          </div>
+          <div>
+            <div class="pack-meta">
+              <span>v${item.version}</span>
+              <span>${item.sizeKB} KB</span>
+              <span>${(item.files || []).length} file(s)</span>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="button" class="btn primary" style="width:100%;" data-preview="${item.id}">▶ Preview Pack</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-preview]').addEventListener('click', () => previewPack(item));
+        packGrid.appendChild(card);
+      }
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('./catalog.json', { cache: 'no-store' });
+        const acao = res.headers.get('Access-Control-Allow-Origin');
+        if (acao === '*') {
+          corsPill.textContent = 'CORS Enabled ✓';
+          corsPill.className = 'pill ok';
+        } else {
+          corsPill.textContent = 'CORS Header Missing (_headers)';
+          corsPill.className = 'pill warn';
+        }
+        catalogData = await res.json();
+        versionPill.textContent = `Catalog v${catalogData.serverVersion}`;
+        renderPacks();
+      } catch (err) {
+        corsPill.textContent = 'Catalog Load Failed';
+        corsPill.className = 'pill warn';
+        console.error('Failed to load catalog.json:', err);
+      }
+    }
+
+    loadCatalog();
+  </script>
+</body>
+</html>

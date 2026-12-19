@@ -1,0 +1,53 @@
+{
+  "id": "cartoon_solar",
+  "type": "cartoon",
+  "version": "1.0",
+  "title": { "my": "ဆိုလာကပ္ပတိန်နှင့် မုန်တိုင်း", "en": "Captain Solar & The Storm" },
+  "pages": [
+    {
+      "bg": "#0B1324",
+      "accent": "#FACC15",
+      "emoji": "⚡",
+      "title": { "my": "အခန်း ၁ — မိုးသက်လေပြင်း", "en": "Panel 1 — Sudden Blackout" },
+      "text": {
+        "my": "မုန်တိုင်းကြောင့် စာသင်တဲ မီးမှောင်သွားတဲ့အခါ ဆိုလာကပ္ပတိန် ရောက်လာပါတယ်။",
+        "en": "Thunder rumbles and the study tent goes dark—Captain Solar rushes in with a backup battery!"
+      },
+      "bubble": {
+        "character": "🦸‍♀️",
+        "my": "မကြောက်ပါနဲ့! နေ့လယ်က သိမ်းထားတဲ့ ဆိုလာစွမ်းအင်တွေ ဘက်ထရီထဲမှာ အပြည့်ရှိပါတယ်!",
+        "en": "Do not worry! Our battery saved plenty of daytime sunshine!"
+      }
+    },
+    {
+      "bg": "#12213B",
+      "accent": "#38BDF8",
+      "emoji": "🎛️",
+      "title": { "my": "အခန်း ၂ — ထိန်းချုပ်စက် ဟီးရိုး", "en": "Panel 2 — Safe Controller Check" },
+      "text": {
+        "my": "မီးလုံးတွေ မကျွမ်းသွားအောင် ထိန်းချုပ်စက်ကို အရင်ဆက်လိုက်ကြတယ်။",
+        "en": "They snap the wire through the Charge Controller first to keep every bulb safe."
+      },
+      "bubble": {
+        "character": "🧒",
+        "my": "ဝါး! ထိန်းချုပ်စက် ပါလို့ မီးလုံးလေး ငြိမ်ငြိမ်လေး လင်းနေပြီ!",
+        "en": "Whoa! The controller keeps the LED bright and steady!"
+      }
+    },
+    {
+      "bg": "#0D2420",
+      "accent": "#34D399",
+      "emoji": "🏥",
+      "title": { "my": "အခန်း ၃ — ဆေးခန်းကိုပါ မျှဝေခြင်း", "en": "Panel 3 — Powering the Clinic" },
+      "text": {
+        "my": "စာသင်တဲရော ဆေးခန်းပါ မီးရသွားလို့ အားလုံး ဘေးကင်းပျော်ရွှင်သွားကြပါတယ်။",
+        "en": "With extra power routed to the clinic, both patients and students stay safe through the storm!"
+      },
+      "bubble": {
+        "character": "🩺",
+        "my": "ကျေးဇူးတင်ပါတယ် အင်ဂျင်နီယာလေးတို့ရေ!",
+        "en": "Thank you, young Solar Engineers!"
+      }
+    }
+  ]
+}

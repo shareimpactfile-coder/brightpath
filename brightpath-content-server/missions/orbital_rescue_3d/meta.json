@@ -1,0 +1,28 @@
+{
+  "id": "orbital_rescue_3d",
+  "type": "custom_mission",
+  "version": "1.1.0",
+  "icon": "🛰️",
+  "title": {
+    "my": "3D ဂြိုဟ်ပတ်လမ်း ဆက်သွယ်ရေး ကယ်ဆယ်ရေး",
+    "en": "3D Orbital Relay Rescue"
+  },
+  "description": {
+    "my": "3D အာကာသပတ်လမ်းထဲတွင် ကယ်ဆယ်ရေးယာဉ်ကို မောင်းနှင်ပြီး ကျေးလက်ဒေသ စာသင်ကျောင်းနှင့် မိုးလေဝသ သတင်းပို့ ဂြိုဟ်တု ၄ လုံးကို ပြန်လည်ချိတ်ဆက်ပေးရမည့် 3D ဂိမ်း။",
+    "en": "Pilot a 3D rescue craft in orbit to align 4 rural education and weather-alert satellites while dodging space debris."
+  },
+  "stages": 1,
+  "estimatedMinutes": 3,
+  "rewards": {
+    "stars": 30,
+    "stemBadge": "Orbital 3D Navigator",
+    "heartBadge": "Signal Lifesaver"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Team",
+  "minAppVersion": "2.0.0"
+}

@@ -1,0 +1,20 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+
+# Dependencies & Tooling
+node_modules/
+.wrangler/
+.dev.vars
+
+# Browser / Test Artifacts
+.playwright-mcp/
+
+# Environment & Logs
+.env
+.env.*
+*.log

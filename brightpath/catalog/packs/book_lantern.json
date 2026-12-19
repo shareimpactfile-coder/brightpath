@@ -1,0 +1,38 @@
+{
+  "id": "book_lantern",
+  "type": "storybook",
+  "version": "1.0",
+  "title": { "my": "ကလောမြို့က မီးအိမ်လုပ်သူလေး", "en": "The Lantern Maker of Kalaw" },
+  "pages": [
+    {
+      "bg": "#0B1324",
+      "accent": "#FACC15",
+      "emoji": "🏮",
+      "title": { "my": "မှောင်မဲနေတဲ့ တောင်ပေါ်ည", "en": "A Dark Mountain Evening" },
+      "text": {
+        "my": "မြူနှင်းတွေ ကျနေတဲ့ တောင်ပေါ်ရွာလေးမှာ မီးပျက်သွားတိုင်း မေသူဟာ စာဖတ်ဖို့ ခက်ခဲနေခဲ့တယ်။",
+        "en": "Every evening in the misty hills, May Thu wished for steady, smokeless light to read her science books."
+      }
+    },
+    {
+      "bg": "#0F1E36",
+      "accent": "#38BDF8",
+      "emoji": "☀️",
+      "title": { "my": "နေရောင်ခြည်ကို ဖမ်းယူခြင်း", "en": "Catching Morning Sunlight" },
+      "text": {
+        "my": "မေသူဟာ ဆိုလာပြားသေးသေးလေး၊ ဘက်ထရီဟောင်းတစ်လုံးနဲ့ ထိန်းချုပ်ချစ်ပ်လေးကို ဝါယာကြိုးနဲ့ စနစ်တကျ ဆက်လိုက်တယ်။",
+        "en": "She carefully wired a pocket solar panel, a controller chip, and a tested battery inside a bamboo basket."
+      }
+    },
+    {
+      "bg": "#0D2420",
+      "accent": "#34D399",
+      "emoji": "🤝",
+      "title": { "my": "ရွာလေးတစ်ခုလုံး လင်းသွားပြီ", "en": "Sharing Light Across the Village" },
+      "text": {
+        "my": "သူမရဲ့ မီးအိမ်လေးကို ဆေးခန်းနဲ့ သူငယ်ချင်းတွေဆီပါ မျှဝေပေးနိုင်ခဲ့လို့ တစ်ရွာလုံး အလင်းရောင် ရရှိသွားပါတော့တယ်။",
+        "en": "Soon every tent and the village clinic glowed with warm solar lanterns—built and shared by young hands."
+      }
+    }
+  ]
+}

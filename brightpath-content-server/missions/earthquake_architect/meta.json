@@ -1,0 +1,27 @@
+{
+  "id": "earthquake_architect",
+  "type": "custom_mission",
+  "version": "1.1.0",
+  "title": {
+    "my": "ငလျင်ဒဏ်ခံ ကျောင်းတော် ဗိသုကာ",
+    "en": "Earthquake-Safe School Architect"
+  },
+  "description": {
+    "my": "မြေအောက်အလွှာများကို စစ်ဆေးပြီး ငလျင်ဒဏ်ခံ ကျောင်းအဆောက်အအုံကို တည်ဆောက်ကာ အရေးပေါ်ခိုလှုံရာစခန်းအဖြစ် စီစဉ်ပါ။",
+    "en": "Inspect underground soil layers, engineer a shake-resistant school frame in a live seismic simulator, and organize an inclusive emergency shelter."
+  },
+  "stages": 3,
+  "estimatedMinutes": 8,
+  "rewards": {
+    "stars": 25,
+    "stemBadge": "Seismic Engineer",
+    "heartBadge": "Safe Haven Builder"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Content Team",
+  "minAppVersion": "2.0.0"
+}

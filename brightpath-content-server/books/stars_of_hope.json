@@ -1,0 +1,76 @@
+{
+  "id": "stars_of_hope",
+  "type": "storybook",
+  "version": "1.0.0",
+  "title": {
+    "my": "တောင်ကြားပေါ်က မျှော်လင့်ချက်ကြယ်များ",
+    "en": "Stars Over the Valley"
+  },
+  "description": {
+    "my": "စွန့်ပစ်မှန်ဘီလူးအပိုင်းအစများဖြင့် မှန်ပြောင်းတစ်လက် တည်ဆောက်ပြီး သူငယ်ချင်းများကို နက္ခတ္တဗေဒသင်ကြားပေးခဲ့သည့် ရွှေ့ပြောင်းနေထိုင်သူ မိန်းကလေးတစ်ဦးအကြောင်း ရုပ်ပြပုံပြင်။",
+    "en": "A 5-page illustrated bilingual story about a displaced girl who builds a telescope from scrap lenses and teaches her friends astronomy."
+  },
+  "author": "BrightPath Storytellers",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": {
+        "my": "တောင်ကြားစခန်းက ညကောင်းကင်",
+        "en": "Night Sky Over the Valley"
+      },
+      "text": {
+        "my": "မေသဇင်သည် သူမ၏မိသားစုနှင့်အတူ တောင်ကြားရှိ ယာယီတဲစခန်းသို့ ပြောင်းရွှေ့နေထိုင်ခဲ့ရသည်။ ညဘက်မီးများမှိန်သွားချိန်တိုင်း သူမသည် တောင်တန်းများပေါ်မှ တဖျပ်ဖျပ်လက်နေသော ကြယ်စင်များကို မော့ကြည့်ရင်း ကြယ်များအနီးကပ် မည်သို့ရှိမည်ကို သိချင်နေခဲ့သည်။",
+        "en": "May Thazin and her family lived in a quiet shelter camp nestled inside a green valley. Each evening after the camp lamps dimmed, she looked up above the dark mountain ridges and wondered what the twinkling stars looked like up close."
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"sky1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#020617\"/><stop offset=\"100%\" stop-color=\"#1e1b4b\"/></linearGradient></defs><rect width=\"480\" height=\"280\" fill=\"url(#sky1)\"/><circle cx=\"70\" cy=\"46\" r=\"2\" fill=\"#fef08a\"/><circle cx=\"140\" cy=\"32\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"215\" cy=\"58\" r=\"1.8\" fill=\"#bae6fd\"/><circle cx=\"290\" cy=\"28\" r=\"2.8\" fill=\"#fde047\"/><circle cx=\"360\" cy=\"54\" r=\"2\" fill=\"#fff\"/><circle cx=\"425\" cy=\"40\" r=\"2.4\" fill=\"#fef08a\"/><circle cx=\"390\" cy=\"78\" r=\"16\" fill=\"#fef9c3\" opacity=\"0.9\"/><circle cx=\"396\" cy=\"74\" r=\"14\" fill=\"#0f172a\"/><path d=\"M0 210 L95 140 L185 185 L285 130 L390 180 L480 145 L480 280 L0 280 Z\" fill=\"#0f172a\"/><path d=\"M0 230 L480 230 L480 280 L0 280 Z\" fill=\"#1e293b\"/><polygon points=\"75,230 120,185 165,230\" fill=\"#0284c7\"/><polygon points=\"185,230 225,192 265,230\" fill=\"#0d9488\"/><circle cx=\"320\" cy=\"212\" r=\"10\" fill=\"#facc15\"/><path d=\"M308 232 Q320 220 332 232 Z\" fill=\"#ec4899\"/></svg>"
+    },
+    {
+      "pageNumber": 2,
+      "title": {
+        "my": "စွန့်ပစ်ပစ္စည်းများကြားမှ မှန်ဘီလူး",
+        "en": "Treasure in the Repair Box"
+      },
+      "text": {
+        "my": "တစ်နေ့တွင် ရပ်ရွာပြုပြင်ရေးတဲ၌ ကတ်ထူပြွန်အဟောင်းတစ်ခု၊ ပျက်နေသော မျက်မှန်အခုံးမှန်ဘီလူးတစ်ချပ်နှင့် မှန်ဘီလူးအသေးတစ်ခုကို မေသဇင် တွေ့ရှိခဲ့သည်။ မှန်ဘီလူးနှစ်ခုကြား အကွာအဝေးကို ချိန်ညှိကြည့်သောအခါ အဝေးမှတောင်ထိပ်ပေါ်ရှိ သစ်ပင်များကို ပြတ်သားစွာ မြင်နိုင်ကြောင်း သူမ ရှာဖွေတွေ့ရှိခဲ့သည်။",
+        "en": "At the camp repair shed, May found an old cardboard mailing tube, an unbroken reading-glass lens, and a small magnifier. Holding both lenses in line with the tube, she discovered how focal distance bent light to bring distant treetops into sharp focus."
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"280\" fill=\"#0f172a\"/><rect x=\"40\" y=\"195\" width=\"400\" height=\"60\" rx=\"8\" fill=\"#451a03\" stroke=\"#78350f\" stroke-width=\"3\"/><rect x=\"125\" y=\"128\" width=\"210\" height=\"36\" rx=\"6\" fill=\"#b45309\" stroke=\"#f59e0b\" stroke-width=\"2\"/><rect x=\"315\" y=\"133\" width=\"38\" height=\"26\" rx=\"4\" fill=\"#92400e\" stroke=\"#fde68a\" stroke-width=\"1.5\"/><ellipse cx=\"125\" cy=\"146\" rx=\"7\" ry=\"18\" fill=\"#7dd3fc\" opacity=\"0.85\" stroke=\"#e0f2fe\" stroke-width=\"2\"/><ellipse cx=\"353\" cy=\"146\" rx=\"4\" ry=\"12\" fill=\"#bae6fd\" opacity=\"0.9\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M30 132 L122 132 L353 146\" stroke=\"#facc15\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M30 160 L122 160 L353 146\" stroke=\"#facc15\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\"/><circle cx=\"385\" cy=\"110\" r=\"16\" fill=\"#38bdf8\" opacity=\"0.2\"/><text x=\"240\" y=\"64\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"16\" font-weight=\"bold\">Objective Lens + Eyepiece</text><text x=\"240\" y=\"88\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"13\">Focal Length = f₁ + f₂</text></svg>"
+    },
+    {
+      "pageNumber": 3,
+      "title": {
+        "my": "ကိုယ်တိုင်တည်ဆောက်သော မှန်ပြောင်း",
+        "en": "Building the Scrap Telescope"
+      },
+      "text": {
+        "my": "မေသဇင်သည် ဝါးခြမ်းသုံးချောင်းကို ကြိုးဖြင့်ချည်၍ တည်ငြိမ်သော သုံးချောင်းထောက်တိုင် ပြုလုပ်ကာ ကတ်ထူပြွန်မှန်ပြောင်းကို တပ်ဆင်လိုက်သည်။ သူမ၏ သူငယ်ချင်းများဖြစ်သော မင်းခန့်နှင့် အေးမြတ်တို့ကလည်း စက္ကူတိပ်နှင့် မီးအိမ်အဖုံးများဖြင့် ဝိုင်းဝန်းကူညီပေးခဲ့ကြသည်။",
+        "en": "She lashed three bamboo poles together into a steady tripod and mounted her cardboard telescope with tape and rubber bands. Her friends Min Khant and Aye Myat helped wrap the tube against dew and steady the base on level ground."
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"280\" fill=\"#1e1b4b\"/><rect x=\"0\" y=\"225\" width=\"480\" height=\"55\" fill=\"#0f172a\"/><line x1=\"240\" y1=\"138\" x2=\"175\" y2=\"240\" stroke=\"#ca8a04\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"138\" x2=\"240\" y2=\"246\" stroke=\"#a16207\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"138\" x2=\"305\" y2=\"240\" stroke=\"#ca8a04\" stroke-width=\"7\" stroke-linecap=\"round\"/><g transform=\"translate(240 132) rotate(-26)\"><rect x=\"-90\" y=\"-14\" width=\"170\" height=\"28\" rx=\"5\" fill=\"#0284c7\" stroke=\"#7dd3fc\" stroke-width=\"2\"/><rect x=\"80\" y=\"-9\" width=\"28\" height=\"18\" rx=\"3\" fill=\"#38bdf8\"/><ellipse cx=\"-90\" cy=\"0\" rx=\"5\" ry=\"14\" fill=\"#bae6fd\"/></g><circle cx=\"115\" cy=\"180\" r=\"14\" fill=\"#facc15\"/><rect x=\"102\" y=\"196\" width=\"26\" height=\"32\" rx=\"6\" fill=\"#22c55e\"/><circle cx=\"365\" cy=\"182\" r=\"14\" fill=\"#fbbf24\"/><rect x=\"352\" y=\"198\" width=\"26\" height=\"30\" rx=\"6\" fill=\"#f43f5e\"/><circle cx=\"80\" cy=\"42\" r=\"2\" fill=\"#fff\"/><circle cx=\"390\" cy=\"50\" r=\"2.5\" fill=\"#fef08a\"/><circle cx=\"310\" cy=\"32\" r=\"2\" fill=\"#bae6fd\"/></svg>"
+    },
+    {
+      "pageNumber": 4,
+      "title": {
+        "my": "လမင်းကြီးပေါ်က ချိုင့်ခွက်များ",
+        "en": "Craters on the Moon"
+      },
+      "text": {
+        "my": "ညရောက်သောအခါ ကလေးများအားလုံး မှန်ပြောင်းမှတစ်ဆင့် ကြည့်ရှုကြသည်။ ပထမဆုံးအကြိမ်အဖြစ် လမင်းကြီးပေါ်မှ တောင်တန်းနှင့် ချိုင့်ခွက်များ၊ ကြာသပတေးဂြိုဟ်ဘေးမှ အရံဂြိုဟ်လေးလုံးကို မြင်တွေ့ရသဖြင့် အားလုံး အံ့သြဝမ်းသာသွားကြသည်။",
+        "en": "That night, children lined up behind the bamboo tripod in awe. Through May's lens, the Moon revealed bright mountain rims and shadowed craters, and Jupiter appeared flanked by four tiny pinprick moons!"
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"280\" fill=\"#020617\"/><circle cx=\"240\" cy=\"140\" r=\"118\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"6\"/><circle cx=\"210\" cy=\"135\" r=\"72\" fill=\"#e2e8f0\"/><circle cx=\"185\" cy=\"115\" r=\"14\" fill=\"#cbd5e1\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"150\" r=\"18\" fill=\"#cbd5e1\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"166\" r=\"9\" fill=\"#cbd5e1\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"242\" cy=\"104\" r=\"10\" fill=\"#cbd5e1\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"322\" cy=\"116\" r=\"12\" fill=\"#fb923c\"/><ellipse cx=\"322\" cy=\"116\" rx=\"12\" ry=\"3\" fill=\"#fdba74\"/><circle cx=\"294\" cy=\"116\" r=\"2.2\" fill=\"#fef08a\"/><circle cx=\"304\" cy=\"116\" r=\"2.2\" fill=\"#fef08a\"/><circle cx=\"340\" cy=\"116\" r=\"2.2\" fill=\"#fef08a\"/><circle cx=\"352\" cy=\"116\" r=\"2.2\" fill=\"#fef08a\"/></svg>"
+    },
+    {
+      "pageNumber": 5,
+      "title": {
+        "my": "ကြယ်စင်စာသင်ဝိုင်း",
+        "en": "The Starlight Classroom"
+      },
+      "text": {
+        "my": "မေသဇင်သည် သူမ၏သူငယ်ချင်းများကို ကြယ်စုကြယ်တန်းများနှင့် လမ်းပြမြောက်ကြယ်အကြောင်း ပုံဆွဲရှင်းပြခဲ့သည်။ နေရာအတည်တကျမရှိသေးသော်လည်း သိပ္ပံပညာနှင့် သိချင်စိတ်က တောင်ကြားတစ်ခုလုံးကို အလင်းရောင်များဖြင့် လင်းလက်စေခဲ့သည်။",
+        "en": "Soon, May drew star maps in notebooks so her friends could spot Orion and navigate by the North Star. Even far from home, their shared curiosity turned the night sky into an open classroom bright with hope."
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"sky5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#020617\"/><stop offset=\"100%\" stop-color=\"#0c4a6e\"/></linearGradient></defs><rect width=\"480\" height=\"280\" fill=\"url(#sky5)\"/><g stroke=\"#38bdf8\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" opacity=\"0.8\"><line x1=\"110\" y1=\"55\" x2=\"155\" y2=\"85\"/><line x1=\"155\" y1=\"85\" x2=\"145\" y2=\"125\"/><line x1=\"145\" y1=\"125\" x2=\"185\" y2=\"130\"/><line x1=\"185\" y1=\"130\" x2=\"195\" y2=\"85\"/><line x1=\"195\" y1=\"85\" x2=\"155\" y2=\"85\"/></g><circle cx=\"110\" cy=\"55\" r=\"3.5\" fill=\"#fef08a\"/><circle cx=\"155\" cy=\"85\" r=\"3.5\" fill=\"#fff\"/><circle cx=\"145\" cy=\"125\" r=\"3\" fill=\"#bae6fd\"/><circle cx=\"185\" cy=\"130\" r=\"3.5\" fill=\"#fef08a\"/><circle cx=\"195\" cy=\"85\" r=\"3\" fill=\"#fff\"/><polygon points=\"365,36 370,50 385,50 373,59 377,73 365,64 353,73 357,59 345,50 360,50\" fill=\"#fde047\"/><path d=\"M0 220 Q240 190 480 220 L480 280 L0 280 Z\" fill=\"#0f172a\"/><circle cx=\"185\" cy=\"215\" r=\"13\" fill=\"#facc15\"/><circle cx=\"235\" cy=\"212\" r=\"13\" fill=\"#fbbf24\"/><circle cx=\"285\" cy=\"215\" r=\"13\" fill=\"#fde047\"/><rect x=\"218\" y=\"230\" width=\"34\" height=\"22\" rx=\"4\" fill=\"#38bdf8\"/><line x1=\"235\" y1=\"230\" x2=\"235\" y2=\"252\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>"
+    }
+  ]
+}

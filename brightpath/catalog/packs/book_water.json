@@ -1,0 +1,38 @@
+{
+  "id": "book_water",
+  "type": "storybook",
+  "version": "1.0",
+  "title": { "my": "ရေသန့်တစ်စက်ရဲ့ ခရီးစဉ်", "en": "Journey of a Clean Water Drop" },
+  "pages": [
+    {
+      "bg": "#0B1324",
+      "accent": "#38BDF8",
+      "emoji": "☁️",
+      "title": { "my": "မိုးတိမ်ထဲက ရေစက်လေး", "en": "Up in the Rain Clouds" },
+      "text": {
+        "my": "ရေစက်လေးတစ်စက်ဟာ မိုးတိမ်ပေါ်ကနေ တောင်တန်းစိမ်းစိမ်းတွေပေါ် မိုးစက်အဖြစ် ခုန်ဆင်းလာခဲ့တယ်။",
+        "en": "Tiny Drop leaped from a cool rain cloud onto green bamboo leaves high in the hills."
+      }
+    },
+    {
+      "bg": "#111F36",
+      "accent": "#FACC15",
+      "emoji": "🪨",
+      "title": { "my": "သဲနဲ့ မီးသွေး စစ်အိုး", "en": "Through Sand and Charcoal" },
+      "text": {
+        "my": "ချောင်းထဲမှာ ရွှံ့တွေနဲ့ ရောသွားပေမယ့် သဲအလွှာနဲ့ မီးသွေးစစ်အိုးကို ဖြတ်ပြီးတဲ့အခါ ကြည်လင်သန့်ရှင်းသွားပါတယ်။",
+        "en": "After picking up river mud, Drop passed through layers of gravel, sand, and charcoal—emerging sparkling clean."
+      }
+    },
+    {
+      "bg": "#0D2420",
+      "accent": "#34D399",
+      "emoji": "🥤",
+      "title": { "my": "ကျန်းမာရေး လက်ဆောင်", "en": "A Gift of Health" },
+      "text": {
+        "my": "ကလေးတွေ ဘေးကင်းစွာ သောက်သုံးနိုင်တဲ့ ရေကြည်လေး ဖြစ်လာရလို့ ရေစက်လေး အရမ်းပျော်သွားပါတော့တယ်။",
+        "en": "Clean, safe water reached the village cup—giving energy for running, learning, and growing!"
+      }
+    }
+  ]
+}

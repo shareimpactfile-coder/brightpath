@@ -1,0 +1,28 @@
+{
+  "id": "firefly_solar_story",
+  "type": "custom_mission",
+  "version": "1.1.0",
+  "icon": "📖",
+  "title": {
+    "my": "ပိုးစုန်းကြူးမီးအိမ်နှင့် ဆိုလာတံတားလေး (Animated Storybook)",
+    "en": "The Firefly Lantern & The Solar Bridge"
+  },
+  "description": {
+    "my": "အခန်း ၆ ခန်းပါ လှုပ်ရှားသက်ဝင် ကာတွန်းပုံပြင်စာအုပ် — စာမျက်နှာတိုင်းရှိ ပုံရိပ်များကို လက်ဖြင့်တို့ထိ ကစားနိုင်ပြီး မြန်မာ/အင်္ဂလိပ် အသံဖတ်ပြမှုနှင့် နောက်ခံဂီတ ပါဝင်သည်။",
+    "en": "A 6-page interactive animated storybook with 60 FPS parallax scenes, touch-reactive magic, procedural ambient chimes, and bilingual read-aloud narration."
+  },
+  "stages": 6,
+  "estimatedMinutes": 4,
+  "rewards": {
+    "stars": 25,
+    "stemBadge": "Light & Energy Dreamer",
+    "heartBadge": "Storybook Explorer"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Team",
+  "minAppVersion": "2.0.0"
+}

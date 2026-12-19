@@ -1,0 +1,28 @@
+{
+  "id": "robo_rescue_lab",
+  "type": "custom_mission",
+  "version": "1.1.0",
+  "icon": "🤖",
+  "title": {
+    "my": "စက်ရုပ်တပ်ဆင်ခြင်းနှင့် ကုဒ်ရေးသားထိန်းချုပ်မှု ဓာတ်ခွဲခန်း",
+    "en": "Robot Assembly & Coding Lab"
+  },
+  "description": {
+    "my": "စက်ရုပ်အစိတ်အပိုင်း ၅ မျိုးကို ကိုယ်တိုင်တပ်ဆင် ဝါယာကြိုးချိတ်ဆက်ပြီးနောက် ကုဒ်ရေးသား၍ ကယ်ဆယ်ရေးမစ်ရှင် ၃ ဆင့်ကို မောင်းနှင်ဖြေရှင်းရမည့် လက်တွေ့ဓာတ်ခွဲခန်း။",
+    "en": "Assemble and wire a 5-module rescue robot on an interactive engineering workbench, then write block and real code instructions to complete 3 autonomous rescue missions."
+  },
+  "stages": 2,
+  "estimatedMinutes": 5,
+  "rewards": {
+    "stars": 40,
+    "stemBadge": "Robotics Systems Engineer",
+    "heartBadge": "Rescue Automation Builder"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Team",
+  "minAppVersion": "2.0.0"
+}

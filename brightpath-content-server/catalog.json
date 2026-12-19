@@ -1,0 +1,216 @@
+{
+  "serverVersion": "2.0.0",
+  "updatedAt": "2026-12-19T13:48:02.000Z",
+  "items": [
+    {
+      "id": "earthquake_architect",
+      "type": "custom_mission",
+      "version": "1.1.0",
+      "icon": "🏗️",
+      "sizeKB": 55.2,
+      "title": {
+        "my": "ငလျင်ဒဏ်ခံ ကျောင်းတော် ဗိသုကာ",
+        "en": "Earthquake-Safe School Architect"
+      },
+      "description": {
+        "my": "မြေအောက်အလွှာများကို စစ်ဆေးပြီး ငလျင်ဒဏ်ခံ ကျောင်းအဆောက်အအုံကို တည်ဆောက်ကာ အရေးပေါ်ခိုလှုံရာစခန်းအဖြစ် စီစဉ်ပါ။",
+        "en": "Inspect underground soil layers, engineer a shake-resistant school frame in a live seismic simulator, and organize an inclusive emergency shelter."
+      },
+      "metaUrl": "./missions/earthquake_architect/meta.json",
+      "entryUrl": "./missions/earthquake_architect/mission.js",
+      "files": [
+        "./missions/earthquake_architect/meta.json",
+        "./missions/earthquake_architect/mission.js"
+      ]
+    },
+    {
+      "id": "clean_water_lab",
+      "type": "custom_mission",
+      "version": "1.1.0",
+      "icon": "💧",
+      "sizeKB": 55.3,
+      "title": {
+        "my": "နေရောင်ခြည်သုံး ရေသန့်စင်စက်နှင့် ရောဂါကာကွယ်ရေး",
+        "en": "Solar Water Purifier & Outbreak Prevention"
+      },
+      "description": {
+        "my": "မြစ်ရေနမူနာများကို စစ်ဆေးပြီး သဲဇကာနှင့် နေရောင်ခြည် UV ရေသန့်စင်စနစ် တည်ဆောက်ကာ မိုးခေါင်ချိန်တွင် ရေကို မျှတစွာ ခွဲဝေပေးပါ။",
+        "en": "Diagnose contaminated river samples, assemble a layered bio-sand & solar UV purifier, and distribute clean water fairly during a drought."
+      },
+      "metaUrl": "./missions/clean_water_lab/meta.json",
+      "entryUrl": "./missions/clean_water_lab/mission.js",
+      "files": [
+        "./missions/clean_water_lab/meta.json",
+        "./missions/clean_water_lab/mission.js"
+      ]
+    },
+    {
+      "id": "stars_of_hope",
+      "type": "storybook",
+      "version": "1.0.0",
+      "icon": "⭐",
+      "sizeKB": 12.9,
+      "title": {
+        "my": "တောင်ကြားပေါ်က မျှော်လင့်ချက်ကြယ်များ",
+        "en": "Stars Over the Valley"
+      },
+      "description": {
+        "my": "စွန့်ပစ်မှန်ဘီလူးအပိုင်းအစများဖြင့် မှန်ပြောင်းတစ်လက် တည်ဆောက်ပြီး သူငယ်ချင်းများကို နက္ခတ္တဗေဒသင်ကြားပေးခဲ့သည့် ရွှေ့ပြောင်းနေထိုင်သူ မိန်းကလေးတစ်ဦးအကြောင်း ရုပ်ပြပုံပြင်။",
+        "en": "A 5-page illustrated bilingual story about a displaced girl who builds a telescope from scrap lenses and teaches her friends astronomy."
+      },
+      "url": "./books/stars_of_hope.json",
+      "metaUrl": "./books/stars_of_hope.json",
+      "entryUrl": "./books/stars_of_hope.json",
+      "files": [
+        "./books/stars_of_hope.json"
+      ]
+    },
+    {
+      "id": "solar_village_cartoon",
+      "type": "cartoon",
+      "version": "1.0.0",
+      "icon": "☀️",
+      "sizeKB": 15.5,
+      "title": {
+        "my": "နေရောင်ခြည်ရွာလေး၏ အလင်းစွမ်းအင်",
+        "en": "The Solar Village Spark"
+      },
+      "description": {
+        "my": "လျှပ်စစ်မီးပြတ်တောက်ချိန်တွင် နေရောင်ခြည်စွမ်းအင်သုံး ဆိုလာပြားနှင့် ဘက်ထရီစနစ်ဖြင့် ဆေးခန်းနှင့် ကျောင်းကို အလင်းပေးခဲ့ပုံကို သင်ကြားပေးသည့် ရုပ်ပြကာတွန်း။",
+        "en": "An interactive 5-panel bilingual cartoon showing how villagers harness solar panels, charge controllers, and battery storage to power their clinic and school."
+      },
+      "url": "./cartoons/solar_village_cartoon.json",
+      "metaUrl": "./cartoons/solar_village_cartoon.json",
+      "entryUrl": "./cartoons/solar_village_cartoon.json",
+      "files": [
+        "./cartoons/solar_village_cartoon.json"
+      ]
+    },
+    {
+      "id": "solar_tug_duo",
+      "type": "custom_mission",
+      "version": "1.1.0",
+      "icon": "⚡",
+      "sizeKB": 31.6,
+      "title": {
+        "my": "ဆိုလာလျှပ်စစ် နှစ်ယောက်တွဲ စွမ်းအင်ပြိုင်ပွဲ",
+        "en": "Solar Microgrid Duo (2-Player)"
+      },
+      "description": {
+        "my": "ဖုန်းတစ်လုံးတည်းမှာ ညီအစ်ကိုမောင်နှမ နှစ်ယောက်အတူ နေရောင်ခြည်စွမ်းအင်ဖမ်းယူပြီး ရွာဆေးခန်းနှင့် စာသင်ကျောင်း မီးလင်းအောင် ဖြည့်တင်းရမည့် ဂိမ်း။",
+        "en": "Two players share one screen to catch solar energy, share power boosts, and light up the village clinic and school together."
+      },
+      "metaUrl": "./missions/solar_tug_duo/meta.json",
+      "entryUrl": "./missions/solar_tug_duo/mission.js",
+      "files": [
+        "./missions/solar_tug_duo/meta.json",
+        "./missions/solar_tug_duo/mission.js"
+      ]
+    },
+    {
+      "id": "orbital_rescue_3d",
+      "type": "custom_mission",
+      "version": "1.1.0",
+      "icon": "🛰️",
+      "sizeKB": 46.9,
+      "title": {
+        "my": "3D ဂြိုဟ်ပတ်လမ်း ဆက်သွယ်ရေး ကယ်ဆယ်ရေး",
+        "en": "3D Orbital Relay Rescue"
+      },
+      "description": {
+        "my": "3D အာကာသပတ်လမ်းထဲတွင် ကယ်ဆယ်ရေးယာဉ်ကို မောင်းနှင်ပြီး ကျေးလက်ဒေသ စာသင်ကျောင်းနှင့် မိုးလေဝသ သတင်းပို့ ဂြိုဟ်တု ၄ လုံးကို ပြန်လည်ချိတ်ဆက်ပေးရမည့် 3D ဂိမ်း။",
+        "en": "Pilot a 3D rescue craft in orbit to align 4 rural education and weather-alert satellites while dodging space debris."
+      },
+      "metaUrl": "./missions/orbital_rescue_3d/meta.json",
+      "entryUrl": "./missions/orbital_rescue_3d/mission.js",
+      "files": [
+        "./missions/orbital_rescue_3d/meta.json",
+        "./missions/orbital_rescue_3d/mission.js"
+      ]
+    },
+    {
+      "id": "valley_ranger_world",
+      "type": "custom_mission",
+      "version": "1.1.0",
+      "icon": "🧭",
+      "sizeKB": 48.2,
+      "title": {
+        "my": "မြစ်ဝှမ်းကျေးရွာ စူးစမ်းလေ့လာရေး (Open-World)",
+        "en": "Valley Ranger Open-World"
+      },
+      "description": {
+        "my": "မြစ်ဝှမ်းကျေးရွာ မြေပုံကျယ်ကြီးထဲတွင် လွတ်လပ်စွာ လှည့်လည်စူးစမ်းပြီး ရေသန့်စက်၊ ဆိုလာစနစ်၊ ရေကြီးသတိပေးစက်နှင့် သစ်တောထိန်းသိမ်းရေး စခန်း ၄ ခုကို ပြုပြင်ကူညီရမည့် Open-World ဂိမ်း။",
+        "en": "Explore an open-world river valley map, talk to villagers, and repair 4 vital community stations: water pump, clinic solar array, flood sensor, and reforestation slope."
+      },
+      "metaUrl": "./missions/valley_ranger_world/meta.json",
+      "entryUrl": "./missions/valley_ranger_world/mission.js",
+      "files": [
+        "./missions/valley_ranger_world/meta.json",
+        "./missions/valley_ranger_world/mission.js"
+      ]
+    },
+    {
+      "id": "clinic_grid_sim",
+      "type": "custom_mission",
+      "version": "2.1.0",
+      "icon": "📊",
+      "sizeKB": 59.6,
+      "title": {
+        "my": "ကျေးလက်ဆေးခန်း စွမ်းအင်နှင့် ရေသန့်စီမံခန့်ခွဲမှု (v2.0 Blueprint)",
+        "en": "Rural Clinic & Microgrid Simulator"
+      },
+      "description": {
+        "my": "ရက်ပေါင်း ၁၀ ရက်အတွင်း အပြန်အလှန်ချိတ်ဆက်နိုင်သော Blueprint မြေပုံပေါ်တွင် ဆိုလာပြား၊ ဘက်ထရီ၊ ရေစစ်စနစ်နှင့် လျှပ်စစ်ကြိုးများ တပ်ဆင်၍ ဆေးခန်းကို စီမံခန့်ခွဲပါ။",
+        "en": "Build modular solar, LiFePO4 battery, and bio-sand units on an interactive blueprint, route live power & water conduits, and guide a rural clinic through 10 days of storms and heatwaves."
+      },
+      "metaUrl": "./missions/clinic_grid_sim/meta.json",
+      "entryUrl": "./missions/clinic_grid_sim/mission.js",
+      "files": [
+        "./missions/clinic_grid_sim/meta.json",
+        "./missions/clinic_grid_sim/mission.js"
+      ]
+    },
+    {
+      "id": "robo_rescue_lab",
+      "type": "custom_mission",
+      "version": "1.1.0",
+      "icon": "🤖",
+      "sizeKB": 65.7,
+      "title": {
+        "my": "စက်ရုပ်တပ်ဆင်ခြင်းနှင့် ကုဒ်ရေးသားထိန်းချုပ်မှု ဓာတ်ခွဲခန်း",
+        "en": "Robot Assembly & Coding Lab"
+      },
+      "description": {
+        "my": "စက်ရုပ်အစိတ်အပိုင်း ၅ မျိုးကို ကိုယ်တိုင်တပ်ဆင် ဝါယာကြိုးချိတ်ဆက်ပြီးနောက် ကုဒ်ရေးသား၍ ကယ်ဆယ်ရေးမစ်ရှင် ၃ ဆင့်ကို မောင်းနှင်ဖြေရှင်းရမည့် လက်တွေ့ဓာတ်ခွဲခန်း။",
+        "en": "Assemble and wire a 5-module rescue robot on an interactive engineering workbench, then write block and real code instructions to complete 3 autonomous rescue missions."
+      },
+      "metaUrl": "./missions/robo_rescue_lab/meta.json",
+      "entryUrl": "./missions/robo_rescue_lab/mission.js",
+      "files": [
+        "./missions/robo_rescue_lab/meta.json",
+        "./missions/robo_rescue_lab/mission.js"
+      ]
+    },
+    {
+      "id": "firefly_solar_story",
+      "type": "custom_mission",
+      "version": "1.1.0",
+      "icon": "📖",
+      "sizeKB": 41.1,
+      "title": {
+        "my": "ပိုးစုန်းကြူးမီးအိမ်နှင့် ဆိုလာတံတားလေး (Animated Storybook)",
+        "en": "The Firefly Lantern & The Solar Bridge"
+      },
+      "description": {
+        "my": "အခန်း ၆ ခန်းပါ လှုပ်ရှားသက်ဝင် ကာတွန်းပုံပြင်စာအုပ် — စာမျက်နှာတိုင်းရှိ ပုံရိပ်များကို လက်ဖြင့်တို့ထိ ကစားနိုင်ပြီး မြန်မာ/အင်္ဂလိပ် အသံဖတ်ပြမှုနှင့် နောက်ခံဂီတ ပါဝင်သည်။",
+        "en": "A 6-page interactive animated storybook with 60 FPS parallax scenes, touch-reactive magic, procedural ambient chimes, and bilingual read-aloud narration."
+      },
+      "metaUrl": "./missions/firefly_solar_story/meta.json",
+      "entryUrl": "./missions/firefly_solar_story/mission.js",
+      "files": [
+        "./missions/firefly_solar_story/meta.json",
+        "./missions/firefly_solar_story/mission.js"
+      ]
+    }
+  ]
+}

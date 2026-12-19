@@ -1,0 +1,117 @@
+{
+  "id": "solar_village_cartoon",
+  "type": "cartoon",
+  "version": "1.0.0",
+  "icon": "☀️",
+  "title": {
+    "my": "နေရောင်ခြည်ရွာလေး၏ အလင်းစွမ်းအင်",
+    "en": "The Solar Village Spark"
+  },
+  "description": {
+    "my": "လျှပ်စစ်မီးပြတ်တောက်ချိန်တွင် နေရောင်ခြည်စွမ်းအင်သုံး ဆိုလာပြားနှင့် ဘက်ထရီစနစ်ဖြင့် ဆေးခန်းနှင့် ကျောင်းကို အလင်းပေးခဲ့ပုံကို သင်ကြားပေးသည့် ရုပ်ပြကာတွန်း။",
+    "en": "An interactive 5-panel bilingual cartoon showing how villagers harness solar panels, charge controllers, and battery storage to power their clinic and school."
+  },
+  "author": "BrightPath Storytellers",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "bg": "#0b132b",
+      "accent": "#f59e0b",
+      "emoji": "🌒",
+      "title": {
+        "my": "မီးစက်ဆီပြတ်သော ည",
+        "en": "The Night the Generator Stopped"
+      },
+      "text": {
+        "my": "မိုးသည်းထန်သော ညတစ်ညတွင် ရွာလေး၏ ဒီဇယ်မီးစက်သည် စက်သုံးဆီကုန်သွားသဖြင့် ရပ်တန့်သွားခဲ့သည်။ ကျေးလက်ဆေးခန်းရှိ ကာကွယ်ဆေးရေခဲသေတ္တာနှင့် ကလေးများ စာဖတ်မီးများ မှောင်မိုက်သွားခဲ့သည်။",
+        "en": "One stormy evening, the village's diesel generator sputtered out when fuel trucks could not cross the flooded bridge. The clinic vaccine fridge and children's study lamps went dark."
+      },
+      "bubble": {
+        "character": "Ko Thura",
+        "my": "လောင်စာဆီကားကိုပဲ စောင့်နေရရင် ခက်မယ်! နေ့တိုင်းရနေတဲ့ နေရောင်ခြည်ကို ဘာလို့ မသုံးကြတာလဲ?",
+        "en": "Waiting on fuel trucks leaves us stuck! Why don't we capture the sunlight shining on our roofs every day?"
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"280\" fill=\"#0b132b\"/><circle cx=\"395\" cy=\"62\" r=\"20\" fill=\"#fde68a\" opacity=\"0.2\"/><path d=\"M0 220 L480 220 L480 280 L0 280 Z\" fill=\"#1c2541\"/><rect x=\"65\" y=\"138\" width=\"130\" height=\"82\" rx=\"6\" fill=\"#1e293b\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"55,138 130,96 205,138\" fill=\"#334155\"/><rect x=\"112\" y=\"165\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#0f172a\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"130\" y=\"130\" text-anchor=\"middle\" fill=\"#f87171\" font-size=\"13\" font-weight=\"bold\">CLINIC ✚</text><rect x=\"270\" y=\"172\" width=\"96\" height=\"48\" rx=\"6\" fill=\"#334155\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M308 172 L308 152 L322 152\" stroke=\"#94a3b8\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"338\" cy=\"150\" r=\"10\" fill=\"#475569\" opacity=\"0.6\"/><circle cx=\"352\" cy=\"138\" r=\"13\" fill=\"#475569\" opacity=\"0.4\"/><circle cx=\"235\" cy=\"188\" r=\"12\" fill=\"#fbbf24\"/><rect x=\"224\" y=\"202\" width=\"22\" height=\"24\" rx=\"5\" fill=\"#0284c7\"/></svg>"
+    },
+    {
+      "pageNumber": 2,
+      "bg": "#0c1e36",
+      "accent": "#facc15",
+      "emoji": "☀️",
+      "title": {
+        "my": "နေရောင်ခြည် ဖမ်းယူခြင်း",
+        "en": "Catching Photons on the Roof"
+      },
+      "text": {
+        "my": "နောက်နေ့မနက်တွင် စုစုနှင့် ကိုသူရတို့က ဆီလီကွန် ဆိုလာပြားများသည် နေရောင်ခြည် (Photons) ကို အီလက်ထရွန်စီးဆင်းမှု (DC လျှပ်စစ်) အဖြစ် မည်သို့ပြောင်းလဲပေးကြောင်း ရွာသားများကို ရှင်းပြခဲ့သည်။ အရိပ်မကျစေရန် တောင်ဘက်သို့ ၁၅ ဒီဂရီ စောင်းတပ်ဆင်ကြသည်။",
+        "en": "The next morning, Su Su and Ko Thura showed neighbors how silicon solar cells knock electrons loose when sunlight hits them, creating clean DC electricity. They tilted the panels 15° toward the sun with zero tree shade."
+      },
+      "bubble": {
+        "character": "Su Su",
+        "my": "သစ်ပင်အရိပ်လေးတောင် ဆိုလာပြားပေါ် မကျစေနဲ့နော်! ဆဲလ်တစ်ကွက် အရိပ်ကျရင် ပါဝါအများကြီး ကျသွားနိုင်တယ်။",
+        "en": "Watch out for roof shade! Even a small shadow across one row of solar cells can drop the whole panel's power."
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"sunSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0284c7\"/><stop offset=\"100%\" stop-color=\"#0f172a\"/></linearGradient></defs><rect width=\"480\" height=\"280\" fill=\"url(#sunSky)\"/><circle cx=\"95\" cy=\"58\" r=\"28\" fill=\"#facc15\"/><g stroke=\"#fde047\" stroke-width=\"3\" stroke-dasharray=\"6 5\"><line x1=\"125\" y1=\"76\" x2=\"215\" y2=\"125\"/><line x1=\"116\" y1=\"88\" x2=\"260\" y2=\"135\"/><line x1=\"132\" y1=\"64\" x2=\"300\" y2=\"122\"/></g><rect x=\"0\" y=\"225\" width=\"480\" height=\"55\" fill=\"#064e3b\"/><rect x=\"140\" y=\"158\" width=\"200\" height=\"67\" fill=\"#1e293b\" stroke=\"#64748b\" stroke-width=\"2\"/><polygon points=\"125,158 240,108 355,158\" fill=\"#334155\"/><g transform=\"translate(245 124) rotate(14)\"><rect x=\"-58\" y=\"-16\" width=\"116\" height=\"32\" rx=\"3\" fill=\"#1d4ed8\" stroke=\"#93c5fd\" stroke-width=\"2\"/><line x1=\"-20\" y1=\"-16\" x2=\"-20\" y2=\"16\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"-16\" x2=\"20\" y2=\"16\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"-58\" y1=\"0\" x2=\"58\" y2=\"0\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/></g><circle cx=\"92\" cy=\"202\" r=\"11\" fill=\"#fbbf24\"/><rect x=\"82\" y=\"214\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#ec4899\"/></svg>"
+    },
+    {
+      "pageNumber": 3,
+      "bg": "#0f172a",
+      "accent": "#38bdf8",
+      "emoji": "🔋",
+      "title": {
+        "my": "ညအတွက် စွမ်းအင်သိုလှောင်ခြင်း",
+        "en": "Storing Sunshine for Midnight"
+      },
+      "text": {
+        "my": "နေဝင်သွားချိန်တွင် မီးဆက်လင်းနေစေရန် ဆိုလာပြားမှလျှပ်စစ်ကို Charge Controller မှတစ်ဆင့် ဘက်ထရီထဲသို့ စနစ်တကျ သိုလှောင်ကြသည်။ Charge Controller က ဘက်ထရီ အားလွန်ခြင်းနှင့် အားကုန်လွန်ခြင်းမှ ကာကွယ်ပေးသည်။",
+        "en": "To keep lights glowing after sunset, they wired the panels through a smart Charge Controller into deep-cycle batteries. The controller protects the batteries from overcharging at noon and draining too low at night."
+      },
+      "bubble": {
+        "character": "Uncle Min",
+        "my": "Charge Controller လေးက ဦးနှောက်လိုပဲ! ဘက်ထရီသက်တမ်း နှစ်ရှည်ခံအောင် ထိန်းပေးနေတာကိုး။",
+        "en": "The Charge Controller acts like a traffic guard! It keeps our batteries healthy for years instead of burning them out."
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"280\" fill=\"#0f172a\"/><rect x=\"36\" y=\"96\" width=\"104\" height=\"64\" rx=\"6\" fill=\"#1d4ed8\" stroke=\"#93c5fd\" stroke-width=\"2\"/><text x=\"88\" y=\"133\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\">SOLAR DC</text><path d=\"M140 128 L194 128\" stroke=\"#facc15\" stroke-width=\"4\"/><rect x=\"194\" y=\"90\" width=\"104\" height=\"76\" rx=\"10\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><circle cx=\"224\" cy=\"118\" r=\"6\" fill=\"#22c55e\"/><circle cx=\"246\" cy=\"118\" r=\"6\" fill=\"#facc15\"/><circle cx=\"268\" cy=\"118\" r=\"6\" fill=\"#38bdf8\"/><text x=\"246\" y=\"150\" text-anchor=\"middle\" fill=\"#e2e8f0\" font-size=\"11\" font-weight=\"bold\">MPPT CTRL</text><path d=\"M298 128 L352 128\" stroke=\"#4ade80\" stroke-width=\"4\"/><rect x=\"352\" y=\"84\" width=\"92\" height=\"88\" rx=\"8\" fill=\"#162033\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><rect x=\"370\" y=\"74\" width=\"18\" height=\"10\" fill=\"#ef4444\"/><rect x=\"408\" y=\"74\" width=\"18\" height=\"10\" fill=\"#94a3b8\"/><rect x=\"364\" y=\"100\" width=\"68\" height=\"58\" rx=\"4\" fill=\"#22c55e\" opacity=\"0.8\"/><text x=\"398\" y=\"135\" text-anchor=\"middle\" fill=\"#052e16\" font-size=\"16\" font-weight=\"bold\">100%</text><text x=\"240\" y=\"225\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"13\">Solar Panel → Charge Controller → Battery Bank</text></svg>"
+    },
+    {
+      "pageNumber": 4,
+      "bg": "#0a1f1c",
+      "accent": "#2dd4bf",
+      "emoji": "🏥",
+      "title": {
+        "my": "ဆေးခန်းနှင့် ကျောင်းသို့ ဦးစားပေးမီးပေးခြင်း",
+        "en": "Smart Microgrid Priorities"
+      },
+      "text": {
+        "my": "ရွာသားများသည် မျှတသော Microgrid စည်းကမ်းချက်တစ်ခု သတ်မှတ်ခဲ့ကြသည်။ ဆေးခန်းရေခဲသေတ္တာနှင့် အရေးပေါ်မီးကို အမြဲတမ်း ဦးစားပေးချိတ်ဆက်ပြီး ကျောင်းစာသင်ခန်းမီးနှင့် ဖုန်းအားသွင်းစင်ကို ညနေတိုင်း မျှဝေသုံးစွဲကြသည်။",
+        "en": "Together, the community agreed on smart microgrid rules: the clinic vaccine fridge stays on a 24-hour priority circuit, while the evening classroom lights and community phone-charging bench share surplus power fairly."
+      },
+      "bubble": {
+        "character": "Nurse Aye",
+        "my": "ကာကွယ်ဆေးတွေ အအေးဓာတ်မပျက်တော့ဘူး! တစ်ရွာလုံး ဝိုင်းဝန်းစီစဉ်ပေးကြလို့ ကျေးဇူးအများကြီးတင်ပါတယ်။",
+        "en": "Every vaccine dose stayed safely chilled all night! Thank you for putting community health first."
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"280\" fill=\"#0a1f1c\"/><rect x=\"195\" y=\"42\" width=\"90\" height=\"46\" rx=\"8\" fill=\"#162033\" stroke=\"#2dd4bf\" stroke-width=\"2.5\"/><text x=\"240\" y=\"70\" text-anchor=\"middle\" fill=\"#5eead4\" font-size=\"13\" font-weight=\"bold\">SOLAR HUB</text><path d=\"M210 88 L115 150\" stroke=\"#4ade80\" stroke-width=\"3.5\"/><path d=\"M240 88 L240 150\" stroke=\"#facc15\" stroke-width=\"3\"/><path d=\"M270 88 L365 150\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"50\" y=\"150\" width=\"130\" height=\"78\" rx=\"8\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/><text x=\"115\" y=\"186\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"bold\">🏥 CLINIC</text><text x=\"115\" y=\"208\" text-anchor=\"middle\" fill=\"#bbf7d0\" font-size=\"11\">24h Priority</text><rect x=\"190\" y=\"150\" width=\"100\" height=\"78\" rx=\"8\" fill=\"#1e293b\" stroke=\"#facc15\" stroke-width=\"2\"/><text x=\"240\" y=\"186\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"13\" font-weight=\"bold\">📚 SCHOOL</text><text x=\"240\" y=\"208\" text-anchor=\"middle\" fill=\"#fef08a\" font-size=\"11\">Evening Study</text><rect x=\"305\" y=\"150\" width=\"125\" height=\"78\" rx=\"8\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"367\" y=\"186\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"13\" font-weight=\"bold\">📱 CHARGER</text><text x=\"367\" y=\"208\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"11\">Shared Bench</text></svg>"
+    },
+    {
+      "pageNumber": 5,
+      "bg": "#111827",
+      "accent": "#4ade80",
+      "emoji": "💡",
+      "title": {
+        "my": "ဆူညံမှုကင်းသော အနာဂတ်အလင်း",
+        "en": "Quiet Light, Resilient Future"
+      },
+      "text": {
+        "my": "ယခုအခါ ရွာလေးတွင် မီးစက်ဆူညံသံနှင့် မီးခိုးငွေ့များ မရှိတော့ပါ။ ကလေးများသည် ညဘက်တွင် တောက်ပသော LED မီးအောက်၌ စာဖတ်နိုင်ကြပြီး ရွာသားများကိုယ်တိုင် ဆိုလာပြားသန့်ရှင်းရေးနှင့် ပြုပြင်ထိန်းသိမ်းရေးကို တာဝန်ယူနေကြပါပြီ။",
+        "en": "Now the village nights are quiet, smoke-free, and bright. Children read under steady LED lamps, and trained local youth wipe dust off the panels each week so clean energy keeps shining through every season."
+      },
+      "bubble": {
+        "character": "Ko Thura & Su Su",
+        "my": "နေရောင်ခြည်က အလကားရပြီး ဘေးကင်းတယ် — အတူတူ ထိန်းသိမ်းစောင့်ရှောက်ကြရင် အမြဲလင်းလက်နေမှာပါ!",
+        "en": "Sunlight is free and clean—when a community learns how to care for it together, the lights stay on!"
+      },
+      "svg": "<svg viewBox=\"0 0 480 280\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"280\" fill=\"#0f172a\"/><circle cx=\"75\" cy=\"42\" r=\"2\" fill=\"#fef08a\"/><circle cx=\"210\" cy=\"30\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"380\" cy=\"48\" r=\"2\" fill=\"#bae6fd\"/><rect x=\"0\" y=\"215\" width=\"480\" height=\"65\" fill=\"#064e3b\"/><rect x=\"90\" y=\"145\" width=\"120\" height=\"70\" rx=\"6\" fill=\"#1e293b\" stroke=\"#facc15\" stroke-width=\"2\"/><rect x=\"115\" y=\"165\" width=\"30\" height=\"25\" fill=\"#fef08a\"/><rect x=\"160\" y=\"165\" width=\"30\" height=\"25\" fill=\"#fef08a\"/><polygon points=\"82,145 150,104 218,145\" fill=\"#1d4ed8\"/><rect x=\"270\" y=\"145\" width=\"120\" height=\"70\" rx=\"6\" fill=\"#1e293b\" stroke=\"#4ade80\" stroke-width=\"2\"/><rect x=\"295\" y=\"165\" width=\"30\" height=\"25\" fill=\"#fde047\"/><rect x=\"340\" y=\"165\" width=\"30\" height=\"25\" fill=\"#fde047\"/><polygon points=\"262,145 330,104 398,145\" fill=\"#0d9488\"/><circle cx=\"240\" cy=\"104\" r=\"16\" fill=\"#fde047\" opacity=\"0.3\"/><circle cx=\"240\" cy=\"104\" r=\"8\" fill=\"#facc15\"/><line x1=\"240\" y1=\"112\" x2=\"240\" y2=\"215\" stroke=\"#64748b\" stroke-width=\"4\"/></svg>"
+    }
+  ]
+}

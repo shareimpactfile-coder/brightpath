@@ -1,0 +1,31 @@
+{
+  "id": "hydro_engineer",
+  "version": "1.0.0",
+  "sizeKB": 18,
+  "icon": "🌊",
+  "estimatedMinutes": "10-15",
+  "title": {
+    "my": "ရေအားလျှပ်စစ် အင်ဂျင်နီယာ",
+    "en": "Hydro-Power Dam Engineer"
+  },
+  "description": {
+    "my": "အဆင့် ၃ ဆင့်ပါ ရေဖိအားစစ်ဆေးမှု၊ Canvas တာဘိုင်ဗို့အားထိန်းညှိမှုနှင့် မုတ်သုံရေဘေး ဆုံးဖြတ်ချက်မစ်ရှင်",
+    "en": "A deep 3-stage engineering journey: penstock pressure diagnosis, live Canvas turbine voltage balancing, and monsoon flood ethics."
+  },
+  "rewards": {
+    "stars": 20,
+    "stemBadge": {
+      "id": "hydro_turbine_master",
+      "icon": "⚙️",
+      "my": "ရေအားတာဘိုင် ပညာရှင်",
+      "en": "Hydro Turbine Master"
+    },
+    "heartBadge": {
+      "id": "valley_guardian",
+      "icon": "🌊",
+      "my": "မြစ်ဝှမ်း စောင့်ရှောက်သူ",
+      "en": "Valley Guardian"
+    }
+  },
+  "assets": []
+}

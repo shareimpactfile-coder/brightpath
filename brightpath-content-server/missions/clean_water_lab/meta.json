@@ -1,0 +1,27 @@
+{
+  "id": "clean_water_lab",
+  "type": "custom_mission",
+  "version": "1.1.0",
+  "title": {
+    "my": "နေရောင်ခြည်သုံး ရေသန့်စင်စက်နှင့် ရောဂါကာကွယ်ရေး",
+    "en": "Solar Water Purifier & Outbreak Prevention"
+  },
+  "description": {
+    "my": "မြစ်ရေနမူနာများကို စစ်ဆေးပြီး သဲဇကာနှင့် နေရောင်ခြည် UV ရေသန့်စင်စနစ် တည်ဆောက်ကာ မိုးခေါင်ချိန်တွင် ရေကို မျှတစွာ ခွဲဝေပေးပါ။",
+    "en": "Diagnose contaminated river samples, assemble a layered bio-sand & solar UV purifier, and distribute clean water fairly during a drought."
+  },
+  "stages": 3,
+  "estimatedMinutes": 8,
+  "rewards": {
+    "stars": 25,
+    "stemBadge": "Water Scientist",
+    "heartBadge": "Life Spring Guardian"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Content Team",
+  "minAppVersion": "2.0.0"
+}

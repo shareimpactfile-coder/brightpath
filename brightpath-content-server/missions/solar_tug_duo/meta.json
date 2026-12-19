@@ -1,0 +1,28 @@
+{
+  "id": "solar_tug_duo",
+  "type": "custom_mission",
+  "version": "1.1.0",
+  "icon": "⚡",
+  "title": {
+    "my": "ဆိုလာလျှပ်စစ် နှစ်ယောက်တွဲ စွမ်းအင်ပြိုင်ပွဲ",
+    "en": "Solar Microgrid Duo (2-Player)"
+  },
+  "description": {
+    "my": "ဖုန်းတစ်လုံးတည်းမှာ ညီအစ်ကိုမောင်နှမ နှစ်ယောက်အတူ နေရောင်ခြည်စွမ်းအင်ဖမ်းယူပြီး ရွာဆေးခန်းနှင့် စာသင်ကျောင်း မီးလင်းအောင် ဖြည့်တင်းရမည့် ဂိမ်း။",
+    "en": "Two players share one screen to catch solar energy, share power boosts, and light up the village clinic and school together."
+  },
+  "stages": 1,
+  "estimatedMinutes": 3,
+  "rewards": {
+    "stars": 25,
+    "stemBadge": "Solar Grid Captain",
+    "heartBadge": "Sibling Teammate"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Team",
+  "minAppVersion": "2.0.0"
+}

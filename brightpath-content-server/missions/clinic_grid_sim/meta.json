@@ -1,0 +1,28 @@
+{
+  "id": "clinic_grid_sim",
+  "type": "custom_mission",
+  "version": "2.1.0",
+  "icon": "📊",
+  "title": {
+    "my": "ကျေးလက်ဆေးခန်း စွမ်းအင်နှင့် ရေသန့်စီမံခန့်ခွဲမှု (v2.0 Blueprint)",
+    "en": "Rural Clinic & Microgrid Simulator"
+  },
+  "description": {
+    "my": "ရက်ပေါင်း ၁၀ ရက်အတွင်း အပြန်အလှန်ချိတ်ဆက်နိုင်သော Blueprint မြေပုံပေါ်တွင် ဆိုလာပြား၊ ဘက်ထရီ၊ ရေစစ်စနစ်နှင့် လျှပ်စစ်ကြိုးများ တပ်ဆင်၍ ဆေးခန်းကို စီမံခန့်ခွဲပါ။",
+    "en": "Build modular solar, LiFePO4 battery, and bio-sand units on an interactive blueprint, route live power & water conduits, and guide a rural clinic through 10 days of storms and heatwaves."
+  },
+  "stages": 1,
+  "estimatedMinutes": 5,
+  "rewards": {
+    "stars": 30,
+    "stemBadge": "Systems Simulation Engineer",
+    "heartBadge": "Resilient Care Planner"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Team",
+  "minAppVersion": "2.0.0"
+}

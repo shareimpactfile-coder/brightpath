@@ -1,0 +1,9 @@
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.log

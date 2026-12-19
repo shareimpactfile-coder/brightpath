@@ -1,0 +1,91 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-06",
+  "packs": [
+    {
+      "id": "hydro_engineer",
+      "type": "custom_mission",
+      "version": "1.0.0",
+      "sizeKB": 18,
+      "icon": "🌊",
+      "title": {
+        "my": "ရေအားလျှပ်စစ် အင်ဂျင်နီယာ (၃ ဆင့်)",
+        "en": "Hydro-Power Dam Engineer (3-Stage)"
+      },
+      "description": {
+        "my": "ရေဖိအားစစ်ဆေးမှု၊ Canvas တာဘိုင်ဗို့အားထိန်းညှိမှုနှင့် မုတ်သုံရေဘေး ဆုံးဖြတ်ချက်ပါ အထူးမစ်ရှင်",
+        "en": "Deep 3-stage mission: penstock pressure diagnosis, live Canvas turbine balancing, and monsoon flood ethics."
+      },
+      "meta": "./missions/hydro_engineer/meta.json",
+      "entry": "./missions/hydro_engineer/mission.js",
+      "files": [
+        "./missions/hydro_engineer/meta.json",
+        "./missions/hydro_engineer/mission.js"
+      ]
+    },
+    {
+      "id": "book_lantern",
+      "type": "storybook",
+      "version": "1.0",
+      "sizeKB": 4,
+      "icon": "🏮",
+      "title": {
+        "my": "ကလောမြို့က မီးအိမ်လုပ်သူလေး",
+        "en": "The Lantern Maker of Kalaw"
+      },
+      "description": {
+        "my": "ဆိုလာမီးအိမ်လေးနဲ့ ရွာကို ကူညီခဲ့တဲ့ မိန်းကလေးအကြောင်း ပုံပြင်စာအုပ်",
+        "en": "An illustrated story about a girl who builds solar lanterns for her mountain village."
+      },
+      "url": "./packs/book_lantern.json"
+    },
+    {
+      "id": "book_water",
+      "type": "storybook",
+      "version": "1.0",
+      "sizeKB": 4,
+      "icon": "💧",
+      "title": {
+        "my": "ရေသန့်တစ်စက်ရဲ့ ခရီးစဉ်",
+        "en": "Journey of a Clean Water Drop"
+      },
+      "description": {
+        "my": "တိမ်တိုက်ကနေ မြစ်ချောင်းနဲ့ သဲစစ်အိုးဆီ ရောက်လာတဲ့ ရေစက်လေး",
+        "en": "Follow a raindrop from mountain clouds through sand filters into a clean cup."
+      },
+      "url": "./packs/book_water.json"
+    },
+    {
+      "id": "cartoon_solar",
+      "type": "cartoon",
+      "version": "1.0",
+      "sizeKB": 5,
+      "icon": "⚡",
+      "title": {
+        "my": "ဆိုလာကပ္ပတိန်နှင့် မုန်တိုင်း",
+        "en": "Captain Solar & The Storm"
+      },
+      "description": {
+        "my": "စကားပြောပူဖောင်းလေးတွေ နှိပ်ပြီး ဖတ်ရတဲ့ စွန့်စားခန်း ကာတွန်းဇာတ်လမ်း",
+        "en": "An interactive story-cartoon with tap-to-reveal dialogue bubbles!"
+      },
+      "url": "./packs/cartoon_solar.json"
+    },
+    {
+      "id": "cartoon_seeds",
+      "type": "cartoon",
+      "version": "1.0",
+      "sizeKB": 5,
+      "icon": "🌱",
+      "title": {
+        "my": "အာကာသ မျိုးစေ့လေးများ",
+        "en": "The Little Space Seedlings"
+      },
+      "description": {
+        "my": "မျိုးစေ့လေးတွေ နေရောင်နဲ့ ရေကို ဘယ်လိုရှာတွေ့ခဲ့သလဲ ကာတွန်းဇာတ်လမ်း",
+        "en": "Interactive cartoon panels showing how seeds sprout on Earth and in orbit."
+      },
+      "url": "./packs/cartoon_seeds.json"
+    }
+  ]
+}

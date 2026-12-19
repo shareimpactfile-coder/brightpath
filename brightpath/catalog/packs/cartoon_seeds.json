@@ -1,0 +1,53 @@
+{
+  "id": "cartoon_seeds",
+  "type": "cartoon",
+  "version": "1.0",
+  "title": { "my": "အာကာသ မျိုးစေ့လေးများ", "en": "The Little Space Seedlings" },
+  "pages": [
+    {
+      "bg": "#070E1D",
+      "accent": "#38BDF8",
+      "emoji": "🚀",
+      "title": { "my": "အခန်း ၁ — ကမ္ဘာပတ်လမ်းထဲက ပဲစေ့လေး", "en": "Panel 1 — Floating Bean Seeds" },
+      "text": {
+        "my": "အာကာသစခန်းပေါ်မှာ ပဲစေ့လေးတွေက ဆွဲငင်အားမရှိဘဲ ဘယ်လိုအပင်ပေါက်ကြမလဲ?",
+        "en": "Up in the Space Station, tiny bean seeds float—how will their roots know which way is down?"
+      },
+      "bubble": {
+        "character": "👩‍🚀",
+        "my": "ကြည့်ပါဦး! အပင်လေးတွေက အလင်းရောင်ရှိရာဘက်ကို လှည့်ပြီး ပေါက်နေကြတယ်!",
+        "en": "Look! Even in zero gravity, green shoots grow toward the light!"
+      }
+    },
+    {
+      "bg": "#0D2420",
+      "accent": "#34D399",
+      "emoji": "🌱",
+      "title": { "my": "အခန်း ၂ — အစက်ချရေပေးခြင်း", "en": "Panel 2 — Careful Water Drops" },
+      "text": {
+        "my": "ရေစက်လေးတွေ မလွင့်သွားအောင် အမြစ်နားကို တိတိကျကျ ပေးရပါတယ်။",
+        "en": "Astronauts feed exact drops of recycled water right to the spongy root pad."
+      },
+      "bubble": {
+        "character": "🌱",
+        "my": "ရေနဲ့ အလင်း မျှတရင် ဘယ်နေရာမှာမဆို ရှင်သန်နိုင်ပါတယ်!",
+        "en": "With balanced water and light, life blooms anywhere!"
+      }
+    },
+    {
+      "bg": "#111F36",
+      "accent": "#FACC15",
+      "emoji": "🌍",
+      "title": { "my": "အခန်း ၃ — ကမ္ဘာမြေကို စောင့်ရှောက်ခြင်း", "en": "Panel 3 — Caring for Home" },
+      "text": {
+        "my": "အာကာသပေါ်ကနေ ကမ္ဘာမြေကို ကြည့်ပြီး ရေနဲ့ သစ်ပင်တွေကို တန်ဖိုးထားဖို့ သိလိုက်ရပါတယ်။",
+        "en": "Looking back at blue Earth reminds the crew to protect water and forests back home."
+      },
+      "bubble": {
+        "character": "🌍",
+        "my": "ကျွန်တော်တို့အားလုံးမှာ ဒီတစ်ခုတည်းသော ကမ္ဘာမြေပဲ ရှိပါတယ်!",
+        "en": "We share one beautiful Earth together!"
+      }
+    }
+  ]
+}

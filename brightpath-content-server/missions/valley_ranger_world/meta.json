@@ -1,0 +1,28 @@
+{
+  "id": "valley_ranger_world",
+  "type": "custom_mission",
+  "version": "1.1.0",
+  "icon": "🧭",
+  "title": {
+    "my": "မြစ်ဝှမ်းကျေးရွာ စူးစမ်းလေ့လာရေး (Open-World)",
+    "en": "Valley Ranger Open-World"
+  },
+  "description": {
+    "my": "မြစ်ဝှမ်းကျေးရွာ မြေပုံကျယ်ကြီးထဲတွင် လွတ်လပ်စွာ လှည့်လည်စူးစမ်းပြီး ရေသန့်စက်၊ ဆိုလာစနစ်၊ ရေကြီးသတိပေးစက်နှင့် သစ်တောထိန်းသိမ်းရေး စခန်း ၄ ခုကို ပြုပြင်ကူညီရမည့် Open-World ဂိမ်း။",
+    "en": "Explore an open-world river valley map, talk to villagers, and repair 4 vital community stations: water pump, clinic solar array, flood sensor, and reforestation slope."
+  },
+  "stages": 1,
+  "estimatedMinutes": 4,
+  "rewards": {
+    "stars": 35,
+    "stemBadge": "Valley Field Explorer",
+    "heartBadge": "Community Guardian"
+  },
+  "entry": "./mission.js",
+  "files": [
+    "./meta.json",
+    "./mission.js"
+  ],
+  "author": "BrightPath Team",
+  "minAppVersion": "2.0.0"
+}
